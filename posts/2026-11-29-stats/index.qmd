@@ -1,5 +1,5 @@
 ---
-title: 'Stats'
+title: 'Slopes and Outplantings on Santa Rosa Island'
 description: 'description'
 author:
     - name: Jacob Sloan
@@ -29,13 +29,13 @@ library(here)
 ```
 
 ```{r}
-Area15 <- read_xlsx(here('data','Survivorship survey Sept 19, 2025.xlsx'),sheet = 'Area 15')
+Area15 <- read_xlsx(here('data','sri.xlsx'),sheet = 'Area 15')
 
-Area17 <- read_xlsx(here('data','Survivorship survey Sept 19, 2025.xlsx'),sheet = 'Area 17')
+Area17 <- read_xlsx(here('data','sri.xlsx'),sheet = 'Area 17')
 
-AreaG7 <- read_xlsx(here('data','Survivorship survey Sept 19, 2025.xlsx'),sheet = 'Grove 7')
+AreaG7 <- read_xlsx(here('data','sri.xlsx'),sheet = 'Grove 7')
 
-Area19 <- read_xlsx(here('data','Survivorship survey Sept 19, 2025.xlsx'),sheet = 'Area 19')
+Area19 <- read_xlsx(here('data','sri.xlsx'),sheet = 'Area 19')
 ```
 
 ## Clean the data
