@@ -186,3 +186,7 @@ summary(glm)
 glmInteraction <- glm(data = analysis, dead ~ slope * species, family = binomial(link = 'logit'))
 summary(glmInteraction)
 ```
+
+# Feedback
+
+Am I using the right models for my question? How can I better visualize it all?
