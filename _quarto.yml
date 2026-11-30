@@ -10,13 +10,13 @@ website:
         text: Who is this guy?
       - about.qmd
       - resources.qmd
+      - posts.qmd
+  
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
-    css: styles.css
+    theme: styles.scss
+    mainfont: Yarndings
     toc: true
     page-layout: full
 

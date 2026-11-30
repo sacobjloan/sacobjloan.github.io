@@ -1,0 +1,13 @@
+/*-- scss:defaults --*/
+
+// Colors (define your palette)
+$green: #87C7A1;
+$lightgree: #DEFFEB;
+$brown: #E0C5AF;
+
+// Assign to Quarto Sass variable
+$navbar-fg: $green;
+$body-bg: $brown;
+$navbar-fg: $lightgree;
+
+@import url('https://fonts.googleapis.com/css2?family=Yarndings+12&display=swap');

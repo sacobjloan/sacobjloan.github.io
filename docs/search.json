@@ -12,5 +12,19 @@
     "title": "What does this guy do?",
     "section": "",
     "text": "This site is all about bonobos"
+  },
+  {
+    "objectID": "posts.html",
+    "href": "posts.html",
+    "title": "My Blog",
+    "section": "",
+    "text": "Stats\n\n\n\nQUarto\n\nR\n\nMEDS\n\n\n\ndescription\n\n\n\nJacob Sloan\n\n\nNov 29, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/2026-11-29-stats/index.html",
+    "href": "posts/2026-11-29-stats/index.html",
+    "title": "Stats",
+    "section": "",
+    "text": "okay now i can make blog\n\n\n\nCitationBibTeX citation:@online{sloan2026,\n  author = {Sloan, Jacob},\n  title = {Stats},\n  date = {2026-11-29},\n  url = {sacobjloan.github.io},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nSloan, Jacob. 2026. “Stats.” November 29. sacobjloan.github.io."
   }
 ]
