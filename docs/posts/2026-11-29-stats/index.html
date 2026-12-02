@@ -216,7 +216,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#plotting-cleaned-data" id="toc-plotting-cleaned-data" class="nav-link" data-scroll-target="#plotting-cleaned-data">Plotting Cleaned Data</a></li>
   <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link" data-scroll-target="#statistical-analysis">Statistical Analysis</a></li>
-  <li><a href="#feedback" id="toc-feedback" class="nav-link" data-scroll-target="#feedback">Feedback</a></li>
+  <li><a href="#questions-for-feedback" id="toc-questions-for-feedback" class="nav-link" data-scroll-target="#questions-for-feedback">Questions for feedback</a></li>
   </ul>
 </nav>
     </div>
@@ -297,157 +297,73 @@ Most likely a file with these folders has not yet been detected. If you want to 
 <h2 class="anchored" data-anchor-id="clean-the-data">Clean the data</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Only want data from survey ~1 year after planting</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> Area15[<span class="dv">12</span><span class="sc">:</span><span class="dv">21</span>,]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> Area15[<span class="dv">12</span><span class="sc">:</span><span class="dv">20</span>,]</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(clean15) <span class="ot">&lt;-</span> clean15[<span class="dv">1</span>,]</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> clean15[<span class="sc">-</span><span class="dv">1</span>,<span class="dv">4</span><span class="sc">:</span>(<span class="fu">length</span>(clean15)<span class="sc">-</span><span class="dv">5</span>)]</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(clean15, <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(clean15), <span class="at">names_to =</span> <span class="st">'species'</span>,<span class="at">values_to =</span> <span class="st">'quantity'</span>)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> clean15 <span class="sc">|&gt;</span> </span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">grepl</span>(<span class="st">'Date'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, species))</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>clean15<span class="sc">$</span>Areas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">' '</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, clean15<span class="sc">$</span>Areas), <span class="st">'survey'</span>,<span class="st">'planted'</span>)</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>clean15<span class="sc">$</span>quantity <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(clean15<span class="sc">$</span>quantity)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> clean15 <span class="sc">|&gt;</span> </span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Areas, species) <span class="sc">|&gt;</span> </span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">quant =</span> <span class="fu">sum</span>(quantity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by Areas and species.
-ℹ Output is grouped by Areas.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(Areas, species))` for per-operation grouping
-  (`?dplyr::dplyr_by`) instead.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> Area17[<span class="dv">29</span><span class="sc">:</span><span class="dv">39</span>,]</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(clean17) <span class="ot">&lt;-</span> clean17[<span class="dv">1</span>,]</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> clean17[<span class="sc">-</span><span class="dv">1</span>,<span class="dv">4</span><span class="sc">:</span>(<span class="fu">length</span>(clean17)<span class="sc">-</span><span class="dv">6</span>)]</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(clean17, <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(clean17), <span class="at">names_to =</span> <span class="st">'species'</span>,<span class="at">values_to =</span> <span class="st">'quantity'</span>)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> clean17 <span class="sc">|&gt;</span> </span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">grepl</span>(<span class="st">'Date'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, species))</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>clean17<span class="sc">$</span>Areas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">' '</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, clean17<span class="sc">$</span>Areas), <span class="st">'survey'</span>,<span class="st">'planted'</span>)</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>clean17<span class="sc">$</span>quantity <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(clean17<span class="sc">$</span>quantity)</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> clean17 <span class="sc">|&gt;</span> </span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Areas, species) <span class="sc">|&gt;</span> </span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">quant =</span> <span class="fu">sum</span>(quantity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by Areas and species.
-ℹ Output is grouped by Areas.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(Areas, species))` for per-operation grouping
-  (`?dplyr::dplyr_by`) instead.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> Area19[<span class="dv">22</span><span class="sc">:</span><span class="dv">32</span>,]</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(clean19) <span class="ot">&lt;-</span> clean19[<span class="dv">1</span>,]</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> clean19[<span class="sc">-</span><span class="dv">1</span>,<span class="dv">5</span><span class="sc">:</span>(<span class="fu">length</span>(clean19)<span class="sc">-</span><span class="dv">2</span>)]</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> clean19[,<span class="sc">-</span><span class="dv">3</span>]</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(clean19, <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(clean19), <span class="at">names_to =</span> <span class="st">'species'</span>,<span class="at">values_to =</span> <span class="st">'quantity'</span>)</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> clean19 <span class="sc">|&gt;</span> </span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">grepl</span>(<span class="st">'Date'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, species))</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>clean19<span class="sc">$</span>Areas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">'s'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, clean19<span class="sc">$</span>Areas), <span class="st">'survey'</span>,<span class="st">'planted'</span>)</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>clean19<span class="sc">$</span>quantity <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(clean19<span class="sc">$</span>quantity)</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> clean19 <span class="sc">|&gt;</span> </span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Areas, species) <span class="sc">|&gt;</span> </span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">quant =</span> <span class="fu">sum</span>(quantity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by Areas and species.
-ℹ Output is grouped by Areas.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(Areas, species))` for per-operation grouping
-  (`?dplyr::dplyr_by`) instead.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> AreaG7[<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>,]</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> cleanG7[,<span class="dv">3</span><span class="sc">:</span>(<span class="fu">length</span>(cleanG7))]</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> cleanG7[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>)]</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(cleanG7, <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(cleanG7), <span class="at">names_to =</span> <span class="st">'species'</span>,<span class="at">values_to =</span> <span class="st">'quantity'</span>)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>cleanG7<span class="sc">$</span>Areas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">'s'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, cleanG7<span class="sc">$</span>Areas), <span class="st">'survey'</span>,<span class="st">'planted'</span>)</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>cleanG7<span class="sc">$</span>quantity <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(cleanG7<span class="sc">$</span>quantity)</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> cleanG7 <span class="sc">|&gt;</span> </span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Areas, species) <span class="sc">|&gt;</span> </span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">quant =</span> <span class="fu">sum</span>(quantity, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by Areas and species.
-ℹ Output is grouped by Areas.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(Areas, species))` for per-operation grouping
-  (`?dplyr::dplyr_by`) instead.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>south <span class="ot">&lt;-</span> <span class="fu">rbind</span>(clean19, cleanG7) <span class="sc">|&gt;</span> </span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Areas, species) <span class="sc">|&gt;</span> </span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">quant =</span> <span class="fu">sum</span>(quant, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">slope =</span> <span class="st">'south'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by Areas and species.
-ℹ Output is grouped by Areas.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(Areas, species))` for per-operation grouping
-  (`?dplyr::dplyr_by`) instead.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>north <span class="ot">&lt;-</span> <span class="fu">rbind</span>(clean15, clean17) <span class="sc">|&gt;</span> </span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(Areas, species) <span class="sc">|&gt;</span> </span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">quant =</span> <span class="fu">sum</span>(quant, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">slope =</span> <span class="st">'north'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by Areas and species.
-ℹ Output is grouped by Areas.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(Areas, species))` for per-operation grouping
-  (`?dplyr::dplyr_by`) instead.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>clean <span class="ot">&lt;-</span> <span class="fu">rbind</span>(north,south)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>southdead <span class="ot">&lt;-</span> <span class="fu">filter</span>(south, Areas <span class="sc">==</span> <span class="st">'planted'</span>)[<span class="st">'quant'</span>] <span class="sc">-</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(south, Areas <span class="sc">==</span> <span class="st">'survey'</span>)[<span class="st">'quant'</span>]</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>southdead<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">unique</span>(south<span class="sc">$</span>species)</span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>southdead<span class="sc">$</span>dead <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>southdead <span class="ot">&lt;-</span> southdead[<span class="fu">rep</span>(<span class="fu">row.names</span>(southdead), <span class="at">times =</span> southdead<span class="sc">$</span>quant), ]</span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>southdead<span class="sc">$</span>slope <span class="ot">&lt;-</span> <span class="st">'south'</span></span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>southalive <span class="ot">&lt;-</span> <span class="fu">filter</span>(south, Areas <span class="sc">==</span> <span class="st">'survey'</span>)[<span class="st">'quant'</span>]</span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>southalive<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">unique</span>(south<span class="sc">$</span>species)</span>
-<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>southalive<span class="sc">$</span>dead <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>southalive <span class="ot">&lt;-</span> southalive[<span class="fu">rep</span>(<span class="fu">row.names</span>(southalive), <span class="at">times =</span> southalive<span class="sc">$</span>quant), ]</span>
-<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>southalive<span class="sc">$</span>slope <span class="ot">&lt;-</span> <span class="st">'south'</span></span>
-<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>northalive <span class="ot">&lt;-</span> <span class="fu">filter</span>(north, Areas <span class="sc">==</span> <span class="st">'survey'</span>)[<span class="st">'quant'</span>]</span>
-<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>northalive<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">unique</span>(north<span class="sc">$</span>species)</span>
-<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>northalive<span class="sc">$</span>dead <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
-<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>northalive <span class="ot">&lt;-</span> northalive[<span class="fu">rep</span>(<span class="fu">row.names</span>(northalive), <span class="at">times =</span> northalive<span class="sc">$</span>quant), ]</span>
-<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>northalive<span class="sc">$</span>slope <span class="ot">&lt;-</span> <span class="st">'north'</span></span>
-<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>northdead <span class="ot">&lt;-</span> <span class="fu">filter</span>(north, Areas <span class="sc">==</span> <span class="st">'planted'</span>)[<span class="st">'quant'</span>] <span class="sc">-</span></span>
-<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(north, Areas <span class="sc">==</span> <span class="st">'survey'</span>)[<span class="st">'quant'</span>]</span>
-<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a>northdead<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">unique</span>(north<span class="sc">$</span>species)</span>
-<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a>northdead<span class="sc">$</span>dead <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a>northdead<span class="sc">$</span>quant <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(northdead<span class="sc">$</span>quant <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="dv">0</span>, northdead<span class="sc">$</span>quant) <span class="co"># error in surveying shows that more plants were surveyed than were planted, which is erroneous</span></span>
-<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a>northdead <span class="ot">&lt;-</span> northdead[<span class="fu">rep</span>(<span class="fu">row.names</span>(northdead), <span class="at">times =</span> northdead<span class="sc">$</span>quant), ]</span>
-<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a>northdead<span class="sc">$</span>slope <span class="ot">&lt;-</span> <span class="st">'north'</span></span>
-<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a>analysis <span class="ot">&lt;-</span> <span class="fu">rbind</span>(northdead,southdead,northalive,southalive)</span>
-<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a>sumstats <span class="ot">&lt;-</span> analysis <span class="sc">|&gt;</span> </span>
-<span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(slope, species) <span class="sc">|&gt;</span> </span>
-<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">prop =</span> <span class="fu">mean</span>(dead, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">count =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> </span>
-<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(prop <span class="sc">&gt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> clean15[<span class="sc">-</span><span class="dv">1</span>,<span class="sc">-</span><span class="dv">5</span>]</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> clean15[,<span class="dv">4</span><span class="sc">:</span>(<span class="fu">length</span>(clean15) <span class="sc">-</span><span class="dv">5</span>)]</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(clean15, <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(clean15), <span class="at">names_to =</span> <span class="st">'species'</span>,<span class="at">values_to =</span> <span class="st">'quantity'</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>clean15<span class="sc">$</span>Areas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">'s'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, clean15<span class="sc">$</span>Areas), <span class="st">'survey'</span>,<span class="st">'planted'</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>clean15<span class="sc">$</span>quantity <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(clean15<span class="sc">$</span>quantity)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>clean15 <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(clean15)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> Area17[<span class="dv">29</span><span class="sc">:</span><span class="dv">39</span>,]</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(clean17) <span class="ot">&lt;-</span> clean17[<span class="dv">1</span>,]</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> clean17[<span class="sc">-</span><span class="dv">1</span>,<span class="sc">-</span><span class="dv">5</span>]</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> clean17[,<span class="dv">4</span><span class="sc">:</span>(<span class="fu">length</span>(clean17) <span class="sc">-</span><span class="dv">6</span>)]</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(clean17, <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(clean17), <span class="at">names_to =</span> <span class="st">'species'</span>,<span class="at">values_to =</span> <span class="st">'quantity'</span>)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>clean17<span class="sc">$</span>Areas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">'s'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, clean17<span class="sc">$</span>Areas), <span class="st">'survey'</span>,<span class="st">'planted'</span>)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>clean17<span class="sc">$</span>quantity <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(clean17<span class="sc">$</span>quantity)</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>clean17 <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(clean17)</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> Area19[<span class="dv">22</span><span class="sc">:</span><span class="dv">32</span>,]</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(clean19) <span class="ot">&lt;-</span> clean19[<span class="dv">1</span>,]</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> clean19[<span class="sc">-</span><span class="dv">1</span>,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">7</span>)]</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> clean19[,<span class="dv">5</span><span class="sc">:</span>(<span class="fu">length</span>(clean19) <span class="sc">-</span><span class="dv">1</span>)]</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(clean19, <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(clean19), <span class="at">names_to =</span> <span class="st">'species'</span>,<span class="at">values_to =</span> <span class="st">'quantity'</span>)</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>clean19<span class="sc">$</span>Areas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">'s'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, clean19<span class="sc">$</span>Areas), <span class="st">'survey'</span>,<span class="st">'planted'</span>)</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>clean19<span class="sc">$</span>quantity <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(clean19<span class="sc">$</span>quantity)</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>clean19 <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(clean19)</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> AreaG7[<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>,]</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> cleanG7[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">4</span><span class="sc">:</span><span class="dv">5</span>)]</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> cleanG7[,<span class="dv">3</span><span class="sc">:</span>(<span class="fu">length</span>(cleanG7))]</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> <span class="fu">pivot_longer</span>(cleanG7, <span class="at">cols =</span> <span class="dv">2</span><span class="sc">:</span><span class="fu">length</span>(cleanG7), <span class="at">names_to =</span> <span class="st">'species'</span>,<span class="at">values_to =</span> <span class="st">'quantity'</span>)</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>cleanG7<span class="sc">$</span>Areas <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">grepl</span>(<span class="st">'s'</span>,<span class="at">fixed =</span> <span class="cn">TRUE</span>, cleanG7<span class="sc">$</span>Areas), <span class="st">'survey'</span>,<span class="st">'planted'</span>)</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>cleanG7<span class="sc">$</span>quantity <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(cleanG7<span class="sc">$</span>quantity)</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>cleanG7 <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(cleanG7)</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>north <span class="ot">&lt;-</span> <span class="fu">rbind</span>(clean15, clean17)</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>north<span class="sc">$</span>slope <span class="ot">&lt;-</span> <span class="st">'north'</span></span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>south<span class="ot">&lt;-</span> <span class="fu">rbind</span>(clean19, cleanG7)</span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>south<span class="sc">$</span>slope <span class="ot">&lt;-</span> <span class="st">'south'</span></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>analysis <span class="ot">&lt;-</span> <span class="fu">rbind</span>(south,north)</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>analysis<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(analysis<span class="sc">$</span>species <span class="sc">==</span> <span class="st">'GRST'</span>,<span class="st">'GRXX'</span>,analysis<span class="sc">$</span>species)</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>analysis <span class="ot">&lt;-</span> analysis <span class="sc">|&gt;</span> </span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">sum =</span> <span class="fu">sum</span>(quantity), <span class="at">.by =</span> <span class="fu">c</span>(Areas,slope,species))</span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>planted <span class="ot">&lt;-</span> analysis <span class="sc">|&gt;</span> </span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Areas <span class="sc">==</span> <span class="st">'planted'</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(species)</span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>alive <span class="ot">&lt;-</span> analysis <span class="sc">|&gt;</span> </span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Areas <span class="sc">==</span> <span class="st">'survey'</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(species)</span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>alive<span class="sc">$</span>survived <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>dead <span class="ot">&lt;-</span> alive[,<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a>dead<span class="sc">$</span>sum <span class="ot">&lt;-</span> planted<span class="sc">$</span>sum <span class="sc">-</span> alive<span class="sc">$</span>sum</span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a>dead<span class="sc">$</span>sum <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(dead<span class="sc">$</span>sum <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="dv">0</span>, dead<span class="sc">$</span>sum) </span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a>dead<span class="sc">$</span>survived <span class="ot">&lt;-</span> <span class="dv">0</span><span class="co"># correcting errors in surveying</span></span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>dead <span class="ot">&lt;-</span> dead[<span class="fu">rep</span>(<span class="fu">row.names</span>(dead), <span class="at">times =</span> dead<span class="sc">$</span>sum),]</span>
+<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a>alive <span class="ot">&lt;-</span> alive[<span class="fu">rep</span>(<span class="fu">row.names</span>(alive), <span class="at">times =</span> alive<span class="sc">$</span>sum),]</span>
+<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="fu">rbind</span>(dead,alive)</span>
+<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a>sumstats <span class="ot">&lt;-</span> total <span class="sc">|&gt;</span> </span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(slope,species) <span class="sc">|&gt;</span> </span>
+<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">prop =</span> <span class="fu">mean</span>(survived), <span class="at">count =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
 ℹ Summaries were computed grouped by slope and species.
@@ -456,21 +372,30 @@ Most likely a file with these folders has not yet been detected. If you want to 
 ℹ Use `summarise(.by = c(slope, species))` for per-operation grouping
   (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>analysis<span class="sc">$</span>dead <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(analysis<span class="sc">$</span>dead <span class="sc">==</span> <span class="cn">TRUE</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>sumstats <span class="ot">&lt;-</span> sumstats <span class="sc">|&gt;</span> </span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span>species <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'CEME'</span>,<span class="st">'CODI'</span>))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>total <span class="ot">&lt;-</span> total <span class="sc">|&gt;</span> </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span>species <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'CEME'</span>,<span class="st">'CODI'</span>))</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>propdif <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">species =</span> <span class="fu">unique</span>(sumstats<span class="sc">$</span>species))</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>propdif <span class="ot">&lt;-</span> propdif <span class="sc">|&gt;</span> </span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">SouthMinusNorth =</span> <span class="dv">0</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (x <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(propdif)){</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>propdif<span class="sc">$</span>SouthMinusNorth[x] <span class="ot">&lt;-</span>  <span class="fu">as.numeric</span>(<span class="fu">filter</span>(sumstats, (species <span class="sc">==</span> propdif<span class="sc">$</span>species[x]) <span class="sc">&amp;</span> (slope <span class="sc">==</span> <span class="st">'south'</span>))[<span class="st">'prop'</span>]  <span class="sc">-</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="fu">filter</span>(sumstats, (species <span class="sc">==</span> propdif<span class="sc">$</span>species[x]) <span class="sc">&amp;</span> (slope <span class="sc">==</span> <span class="st">'north'</span>))[<span class="st">'prop'</span>])</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 </section>
 <section id="plotting-cleaned-data" class="level1">
 <h1>Plotting Cleaned Data</h1>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>analysis <span class="sc">|&gt;</span> </span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> slope, <span class="at">y =</span> dead)) <span class="sc">+</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">height =</span> <span class="fl">0.3</span>))  <span class="sc">+</span></span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">data =</span> sumstats,</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">aes</span>(<span class="at">y =</span> prop, <span class="at">x =</span> slope, <span class="at">color =</span> species, <span class="at">size =</span> count)) <span class="sc">+</span></span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">'Slope Facing Direction'</span>,</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">'Proportion Dead'</span>,</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">size =</span> <span class="st">'Number of Observations'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Scatterplot with different points</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> total, <span class="fu">aes</span>(<span class="at">x =</span> slope, <span class="at">y =</span> survived))<span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">height =</span><span class="fl">0.3</span>)) <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_point</span>(<span class="at">data =</span> sumstats, <span class="fu">aes</span>(<span class="at">x =</span> slope, <span class="at">y =</span> prop, <span class="at">color =</span> species, <span class="at">size =</span> count))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -478,105 +403,184 @@ Most likely a file with these folders has not yet been detected. If you want to 
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>difstats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">species =</span> <span class="fu">unique</span>(sumstats<span class="sc">$</span>species))</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>difstats<span class="sc">$</span>southnorthdif <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (x <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(difstats)){</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>difstats<span class="sc">$</span>southnorthdif[x] <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">filter</span>(sumstats, (slope <span class="sc">==</span> <span class="st">'south'</span>) <span class="sc">&amp;</span> (species <span class="sc">==</span> difstats<span class="sc">$</span>species[x]))[<span class="st">'prop'</span>]) <span class="sc">-</span> </span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.numeric</span>(<span class="fu">filter</span>(sumstats, (slope <span class="sc">==</span> <span class="st">'north'</span>) <span class="sc">&amp;</span> (species <span class="sc">==</span> difstats<span class="sc">$</span>species[x]))[<span class="st">'prop'</span>])</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>difstats<span class="sc">$</span>southnorthdif <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(difstats<span class="sc">$</span>southnorthdif)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bar chart of survival on each slope per species</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> sumstats, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> prop, <span class="at">fill =</span> slope)) <span class="sc">+</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">'identity'</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> propdif, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> SouthMinusNorth))<span class="sc">+</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">'identity'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="statistical-analysis" class="level1">
 <h1>Statistical Analysis</h1>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="at">data =</span> analysis, dead <span class="sc">~</span> slope, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">'logit'</span>))</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(glm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="at">data =</span> total, survived <span class="sc">~</span> slope, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">'logit'</span>))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(glm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-glm(formula = dead ~ slope, family = binomial(link = "logit"), 
-    data = analysis)
+glm(formula = survived ~ slope, family = binomial(link = "logit"), 
+    data = total)
 
 Coefficients:
             Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept) -1.22657    0.07848 -15.630   &lt;2e-16 ***
-slopesouth  -0.21191    0.11913  -1.779   0.0753 .  
+(Intercept)  1.21211    0.07898  15.347   &lt;2e-16 ***
+slopesouth   0.22637    0.11947   1.895   0.0581 .  
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 (Dispersion parameter for binomial family taken to be 1)
 
-    Null deviance: 1779.7  on 1728  degrees of freedom
-Residual deviance: 1776.5  on 1727  degrees of freedom
-AIC: 1780.5
+    Null deviance: 1765.4  on 1709  degrees of freedom
+Residual deviance: 1761.8  on 1708  degrees of freedom
+AIC: 1765.8
 
 Number of Fisher Scoring iterations: 4</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>glmInteraction <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="at">data =</span> analysis, dead <span class="sc">~</span> slope <span class="sc">*</span> species, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">'logit'</span>))</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(glmInteraction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>glmInteraction <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="at">data =</span> total, survived <span class="sc">~</span> slope <span class="sc">*</span> species, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">'logit'</span>))</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(glmInteraction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-glm(formula = dead ~ slope * species, family = binomial(link = "logit"), 
-    data = analysis)
+glm(formula = survived ~ slope * species, family = binomial(link = "logit"), 
+    data = total)
 
-Coefficients: (3 not defined because of singularities)
+Coefficients:
                          Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)             5.370e-15  3.780e-01   0.000 1.000000    
-slopesouth              2.877e-01  5.373e-01   0.535 0.592358    
-speciesACMI            -8.899e-01  4.519e-01  -1.969 0.048925 *  
-speciesARCA            -3.434e+00  8.118e-01  -4.230 2.33e-05 ***
-speciesARCO            -1.657e+01  1.200e+03  -0.014 0.988983    
-speciesBAPI            -1.646e+00  4.663e-01  -3.531 0.000414 ***
-speciesCEAR            -3.401e+00  6.981e-01  -4.872 1.10e-06 ***
-speciesCEME            -2.079e+00  1.126e+00  -1.847 0.064781 .  
-speciesCODI            -2.197e+00  1.120e+00  -1.962 0.049746 *  
-speciesDIPA            -1.657e+01  7.998e+02  -0.021 0.983476    
-speciesERCO            -9.651e-01  5.617e-01  -1.718 0.085755 .  
-speciesGRST            -2.413e+00  5.696e-01  -4.236 2.27e-05 ***
-speciesGRXX            -2.686e+00  7.138e-01  -3.763 0.000168 ***
-speciesHEAR            -1.411e+00  4.528e-01  -3.116 0.001834 ** 
-speciesPIMU            -4.078e+00  1.077e+00  -3.786 0.000153 ***
-speciesQUPA             2.208e+00  5.038e-01   4.383 1.17e-05 ***
-speciesQUTO            -1.657e+01  4.056e+02  -0.041 0.967421    
-speciesRHIN            -3.320e+00  6.987e-01  -4.752 2.02e-06 ***
-speciesSTXX            -1.335e-01  4.818e-01  -0.277 0.781669    
-slopesouth:speciesACMI -5.917e-01  6.443e-01  -0.918 0.358423    
-slopesouth:speciesARCA  6.449e-01  1.011e+00   0.638 0.523385    
-slopesouth:speciesARCO  1.543e+01  1.200e+03   0.013 0.989738    
-slopesouth:speciesBAPI -2.407e-03  6.527e-01  -0.004 0.997058    
-slopesouth:speciesCEAR  1.034e+00  1.004e+00   1.030 0.303060    
-slopesouth:speciesCEME         NA         NA      NA       NA    
-slopesouth:speciesCODI         NA         NA      NA       NA    
-slopesouth:speciesDIPA  1.555e+01  7.998e+02   0.019 0.984492    
-slopesouth:speciesERCO  2.254e-01  7.604e-01   0.296 0.766890    
-slopesouth:speciesGRST -1.767e+00  1.221e+00  -1.447 0.147926    
-slopesouth:speciesGRXX         NA         NA      NA       NA    
-slopesouth:speciesHEAR -8.577e-01  7.971e-01  -1.076 0.281918    
-slopesouth:speciesPIMU  2.037e+00  1.181e+00   1.724 0.084640 .  
-slopesouth:speciesQUPA -4.912e+00  7.858e-01  -6.251 4.09e-10 ***
-slopesouth:speciesQUTO  1.539e+01  4.056e+02   0.038 0.969737    
-slopesouth:speciesRHIN  5.476e-01  9.224e-01   0.594 0.552686    
-slopesouth:speciesSTXX  1.290e-02  7.388e-01   0.017 0.986065    
+(Intercept)            -2.579e-14  3.780e-01   0.000 1.000000    
+slopesouth             -2.877e-01  5.373e-01  -0.535 0.592358    
+speciesACMI             8.899e-01  4.519e-01   1.969 0.048925 *  
+speciesARCA             3.434e+00  8.118e-01   4.230 2.33e-05 ***
+speciesARCO             1.657e+01  1.200e+03   0.014 0.988983    
+speciesBAPI             1.646e+00  4.663e-01   3.531 0.000414 ***
+speciesCEAR             3.401e+00  6.981e-01   4.872 1.10e-06 ***
+speciesDIPA             1.657e+01  7.998e+02   0.021 0.983476    
+speciesERCO             9.651e-01  5.617e-01   1.718 0.085755 .  
+speciesGRXX             2.413e+00  5.696e-01   4.236 2.27e-05 ***
+speciesHEAR             1.411e+00  4.528e-01   3.116 0.001834 ** 
+speciesPIMU             4.078e+00  1.077e+00   3.786 0.000153 ***
+speciesQUPA            -2.208e+00  5.038e-01  -4.383 1.17e-05 ***
+speciesQUTO             1.657e+01  4.056e+02   0.041 0.967421    
+speciesRHIN             3.320e+00  6.987e-01   4.752 2.02e-06 ***
+speciesSTXX             1.335e-01  4.818e-01   0.277 0.781669    
+slopesouth:speciesACMI  5.917e-01  6.443e-01   0.918 0.358423    
+slopesouth:speciesARCA -6.449e-01  1.011e+00  -0.638 0.523385    
+slopesouth:speciesARCO -1.543e+01  1.200e+03  -0.013 0.989738    
+slopesouth:speciesBAPI  2.407e-03  6.527e-01   0.004 0.997058    
+slopesouth:speciesCEAR -1.034e+00  1.004e+00  -1.030 0.303060    
+slopesouth:speciesDIPA -1.555e+01  7.998e+02  -0.019 0.984492    
+slopesouth:speciesERCO -2.254e-01  7.604e-01  -0.296 0.766890    
+slopesouth:speciesGRXX  8.952e-01  8.558e-01   1.046 0.295585    
+slopesouth:speciesHEAR  8.577e-01  7.971e-01   1.076 0.281918    
+slopesouth:speciesPIMU -2.037e+00  1.181e+00  -1.724 0.084640 .  
+slopesouth:speciesQUPA  4.912e+00  7.858e-01   6.251 4.09e-10 ***
+slopesouth:speciesQUTO -1.539e+01  4.056e+02  -0.038 0.969737    
+slopesouth:speciesRHIN -5.476e-01  9.224e-01  -0.594 0.552686    
+slopesouth:speciesSTXX -1.290e-02  7.388e-01  -0.017 0.986065    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 (Dispersion parameter for binomial family taken to be 1)
 
-    Null deviance: 1779.7  on 1728  degrees of freedom
-Residual deviance: 1312.5  on 1696  degrees of freedom
-AIC: 1378.5
+    Null deviance: 1765.4  on 1709  degrees of freedom
+Residual deviance: 1301.7  on 1680  degrees of freedom
+AIC: 1361.7
+
+Number of Fisher Scoring iterations: 15</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(glmInteraction, <span class="at">test =</span> <span class="st">'Chisq'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Deviance Table
+
+Model: binomial, link: logit
+
+Response: survived
+
+Terms added sequentially (first to last)
+
+              Df Deviance Resid. Df Resid. Dev Pr(&gt;Chi)    
+NULL                           1709     1765.4             
+slope          1    3.611      1708     1761.8  0.05739 .  
+species       14  298.642      1694     1463.1  &lt; 2e-16 ***
+slope:species 14  161.474      1680     1301.7  &lt; 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>glmInteraction2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="at">data =</span> total, survived <span class="sc">~</span> slope<span class="sc">:</span>species, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">'logit'</span>))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(glmInteraction2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+glm(formula = survived ~ slope:species, family = binomial(link = "logit"), 
+    data = total)
+
+Coefficients: (1 not defined because of singularities)
+                        Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)              -0.1671     0.4097  -0.408 0.683440    
+slopenorth:speciesACDE    0.1671     0.5574   0.300 0.764402    
+slopesouth:speciesACDE   -0.1206     0.5601  -0.215 0.829467    
+slopenorth:speciesACMI    1.0569     0.4787   2.208 0.027257 *  
+slopesouth:speciesACMI    1.3610     0.4827   2.820 0.004808 ** 
+slopenorth:speciesARCA    3.6010     0.8270   4.354 1.34e-05 ***
+slopesouth:speciesARCA    2.6685     0.6199   4.305 1.67e-05 ***
+slopenorth:speciesARCO   16.7331  1199.7724   0.014 0.988872    
+slopesouth:speciesARCO    1.0144     0.8025   1.264 0.206239    
+slopenorth:speciesBAPI    1.8133     0.4923   3.683 0.000230 ***
+slopesouth:speciesBAPI    1.5280     0.4803   3.182 0.001464 ** 
+slopenorth:speciesCEAR    3.5683     0.7157   4.985 6.18e-07 ***
+slopesouth:speciesCEAR    2.2465     0.7368   3.049 0.002295 ** 
+slopenorth:speciesDIPA   16.7331   799.8483   0.021 0.983309    
+slopesouth:speciesDIPA    0.8979     0.5308   1.692 0.090733 .  
+slopenorth:speciesERCO    1.1321     0.5835   1.940 0.052342 .  
+slopesouth:speciesERCO    0.6190     0.5336   1.160 0.245989    
+slopenorth:speciesGRXX    2.5800     0.5911   4.365 1.27e-05 ***
+slopesouth:speciesGRXX    3.1875     0.6558   4.861 1.17e-06 ***
+slopenorth:speciesHEAR    1.5780     0.4796   3.290 0.001001 ** 
+slopesouth:speciesHEAR    2.1481     0.6725   3.194 0.001404 ** 
+slopenorth:speciesPIMU    4.2446     1.0885   3.900 9.64e-05 ***
+slopesouth:speciesPIMU    1.9196     0.5080   3.779 0.000158 ***
+slopenorth:speciesQUPA   -2.0412     0.5280  -3.866 0.000111 ***
+slopesouth:speciesQUPA    2.5830     0.6210   4.159 3.19e-05 ***
+slopenorth:speciesQUTO   16.7331   405.5973   0.041 0.967092    
+slopesouth:speciesQUTO    1.0580     0.5059   2.091 0.036508 *  
+slopenorth:speciesRHIN    3.4873     0.7164   4.868 1.13e-06 ***
+slopesouth:speciesRHIN    2.6520     0.6201   4.277 1.90e-05 ***
+slopenorth:speciesSTXX    0.3006     0.5071   0.593 0.553321    
+slopesouth:speciesSTXX        NA         NA      NA       NA    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 1765.4  on 1709  degrees of freedom
+Residual deviance: 1301.7  on 1680  degrees of freedom
+AIC: 1361.7
 
 Number of Fisher Scoring iterations: 15</code></pre>
 </div>
 </div>
 </section>
-<section id="feedback" class="level1">
-<h1>Feedback</h1>
-<p>Am I using the right models for my question? How can I better visualize it all?</p>
+<section id="questions-for-feedback" class="level1">
+<h1>Questions for feedback</h1>
+<ol type="1">
+<li><p>Am I using the regression model? How can I interpret if different species differ in their interaction with slope?</p></li>
+<li><p>What is the best way to visualize the relationship?</p></li>
+</ol>
 
 
 </section>

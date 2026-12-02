@@ -1,2 +1,5 @@
 /.quarto/
 **/*.quarto_ipynb
+
+# please get rid of my data
+/data
