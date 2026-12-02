@@ -10,64 +10,225 @@ date: 11-29-2026
 categories: [QUarto, R, MEDS]
 citation:
     url: sacobjloan.github.io
-image: kelp.jpeg
+image: kelp.jpg
 draft: false
 ---
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(warning = FALSE, message = FALSE)
 ```
 
-```{r echo= FALSE, message = FALSE} 
-source('posts\2026-12-1-spatial/.R')
+```{r echo=FALSE, message=FALSE, results = 'hide'} 
+
+library(tidyverse)
+library(terra)
+library(tmap)
+library(here)
+library(sf)
+
+eez <- st_read(here('data','wc_regions')) # West Coast Economic zones
+
+bathy <- rast(here('data','depth.tif')) # Depth Raster
+
+sst2008 <- rast(here('data','average_annual_sst_2008.tif'))
+sst2009 <- rast(here('data','average_annual_sst_2009.tif'))
+sst2010 <- rast(here('data','average_annual_sst_2010.tif'))
+sst2011 <- rast(here('data','average_annual_sst_2011.tif'))
+sst2012 <- rast(here('data','average_annual_sst_2012.tif'))
+
+sst <- c(sst2008, sst2009, sst2010, sst2011, sst2012) # Surface Temperatures for each year 2008-2012
+
+sstmean <- mean(sst, na.rm = TRUE) - 273.15 
+
+bathycrop <- crop(bathy,ext(sstmean))
+
+bathy_resample <- resample(bathycrop, sstmean, method = 'bilinear')
+
+bathy_resample <- project(bathy_resample,crs(sstmean))
+eez <- st_transform(eez, crs(sstmean))
+
+crs(bathy_resample) == crs(sstmean)
+st_crs(bathy_resample) == st_crs(eez)
+
+can_we_grow_this_fish <- function(tempmin, tempmax, depthmin, depthmax, species = 'species') {
+
+    # Subset map for temperature
+    temp <- sstmean
+    temp[temp < tempmin | temp > tempmax] <- NA
+    temp[not.na(temp)] <- 1
+
+    # Subset map for depth
+    depth <- bathy_resample
+    depth[depth < depthmax | depth > depthmin] <- NA
+    depth[not.na(depth)] <- 1
+
+    # Combine rasters
+    place <- temp * depth
+
+    # Find area of suitable area by EEZ
+    byeez <- function(x) {
+    poly <- as.polygons(mask(place,eez[x,])) |> 
+        st_as_sf()
+    st_area(poly[1,])
+    }
+
+    # Farmable area by EEZ 
+    suitarea <- eez |> 
+    mutate(suitable_area = c(byeez(1), byeez(2), byeez(3), byeez(4), byeez(5))) |> 
+    mutate(suitable_area = as.numeric(suitable_area/ 1000000))
+
+    # Map
+    tm_shape(suitarea) +
+        tm_polygons(fill ='suitable_area',
+            fill.scale = tm_scale_categorical(values = 'tableau.classic_blue'),
+            fill.legend = tm_legend(position = tm_pos_in('left','bottom'),
+            title = 'Suitable Area km2')) +
+        tm_basemap('OpenStreetMap.DE') +
+        tm_title(paste(species,'Aquaculture Area by West Coast EEZ')) +
+        tm_compass(position = tm_pos_in('left','top')) +
+        tm_scalebar(position = tm_pos_in('center','bottom'))
+}
+
+
+fishv2 <- function(tempmin, tempmax, depthmin, depthmax, species = 'species') {
+
+    # Subset map for temperature
+    temp <- sstmean
+    temp[temp < tempmin | temp > tempmax] <- NA
+    temp[not.na(temp)] <- 1
+
+    # Subset map for depth
+    depth <- bathy_resample
+    depth[depth < depthmax | depth > depthmin] <- NA
+    depth[not.na(depth)] <- 1
+
+    # Combine rasters
+    place <- temp * depth
+
+    # Find area of suitable area by EEZ
+    byeez <- function(x) {
+    poly <- as.polygons(mask(place,eez[x,])) |> 
+        st_as_sf()
+    st_area(poly[1,])
+    }
+
+    # Farmable area by EEZ 
+    suitarea <- eez |> 
+    mutate(suitable_area = c(byeez(1), byeez(2), byeez(3), byeez(4), byeez(5))) |> 
+    mutate(suitable_area = as.numeric(suitable_area/ 1000000))
+
+    
+tm_shape(suitarea) +
+        tm_polygons(fill ='suitable_area',
+            fill.scale = tm_scale_categorical(values = 'tableau.classic_blue'),
+            fill.legend = tm_legend(position = tm_pos_in('right','top'),
+            title = 'Suitable Area km2')) +
+        tm_basemap('OpenStreetMap.DE') +
+        tm_compass(position = tm_pos_in('right','center')) +
+        tm_scalebar(position = tm_pos_in('right','bottom')) +
+      tm_layout(panel.show = TRUE, 
+      panel.labels = paste(species,'Potential Aquaculture by EEZ'),
+      panel.label.bg.color = 'white', asp = 0)
+}
+
+
+fishv3 <- function(tempmin, tempmax, depthmin, depthmax, species = 'species') {
+
+    # Subset map for temperature
+    temp <- sstmean
+    temp[temp < tempmin | temp > tempmax] <- NA
+    temp[not.na(temp)] <- 1
+
+    # Subset map for depth
+    depth <- bathy_resample
+    depth[depth < depthmax | depth > depthmin] <- NA
+    depth[not.na(depth)] <- 1
+
+    # Combine rasters
+    place <- temp * depth
+  
+     # Find area of suitable area by EEZ
+    byeez <- function(x) {
+    poly <- as.polygons(mask(place,eez[x,])) |> 
+        st_as_sf()
+    st_area(poly[1,])
+    }
+
+    # Farmable area by EEZ 
+    suitarea <- eez |> 
+    mutate(suitable_area = c(byeez(1), byeez(2), byeez(3), byeez(4), byeez(5))) |> 
+    mutate(suitable_area = as.numeric(suitable_area/ 1000000))
+
+
+tm_shape(crop(place,ext(suitarea))) +
+            tm_raster(col.scale = tm_scale(values = 'red'), col.legend = tm_legend(position = tm_pos_in('right','top'), labels = 'Suitable Area'))+
+        tm_basemap('OpenStreetMap.DE') +
+        tm_compass(position = tm_pos_in('right','center')) +
+        tm_scalebar(position = tm_pos_in('right','bottom')) +
+      tm_layout(panel.show = TRUE, 
+      panel.labels = paste(species,'Potential Areas for Aquaculture'),
+      panel.label.bg.color = 'white', asp = 0)
+}
+
 ```
 
-# A problem statement or question that your analysis will address
 
-Kelp is a potential boon for the sustainable materials world, but with warming oceans the future of its cultivation on the Western US Coast is unclear.
+## Kelp aquaculture has an uncertain future
 
-# Background on why this issue is important (involving an additional reference)
+Growing kelp is an increasingly appetizing venture for many parties right now, due to its wide range of uses as a crop and its ability to grow with out much human help. Unfortuantely, ocean temperatures are rising greatly due to climate change and this can seriously affect the burgening kelp farming market. In this analysis we'll look at a specific kelp species that can resiliently be grown off the West Coast of the US.
+
+## Kelp: The crop we really should grow
 
 According to the World Wildlife Fun, [kelp has many properties that make it a great crop to grow.](https://www.worldwildlife.org/resources/explainers/wildlife-climate-heroes/why-seaweed-is-a-jack-of-all-trades-in-the-fight-against-climate-change/) These properties include carbon capture, low-carbon food source, storm swell buffering, and can serve as an alternative to plastic. With benefits like these it seems like a no brainer to start farming kelp of our shores, and a [large kelp farm was recently fully permitted off the coast of Ventura, CA.](https://www.fisheries.noaa.gov/feature-story/first-farm-permitted-california-aquaculture-opportunity-area)
 
 However, kelp rely on nutrient rich cold waters to grow rapidly, and the Pacific Coast of the US is warming due to climate change. [Researchers Kübler et al have looked into this and selected a few native kelp species that that believe will cope with the changing environment bettter than others.](https://onlinelibrary.wiley.com/doi/full/10.1111/jwas.12794) They focused on experimenting on one species, Laminaria farlowii, which is not yet comercially exploited but has lots of potential. For the rest of this blog we will map potential areas for L. farlowii cultivation and which West Coast economic zones are mostly able to grow it.
 
-# Explanation of the data sources, analyses, and results
+## How this analysis was accomplished
 
 Data used for this analysis include:
-- Sea surface temperature rasters for years 2008-2012
-    - NOAA’s 5km Daily Global Satellite Sea Surface Temperatur Anomaly v3.1.
-- Bathymetry raster
-    - General Bathymetric Chart of the Oceans (GEBCO)
-- Exclusive Economic Zones of the west coast of US polygons
-    - Marineregions.org
+
+* Sea surface temperature rasters for years 2008-2012
+    * NOAA’s 5km Daily Global Satellite Sea Surface Temperatur Anomaly v3.1.
+* Bathymetry raster
+    * General Bathymetric Chart of the Oceans (GEBCO)
+* Exclusive Economic Zones of the west coast of US polygons
+    * Marineregions.org
 
 [All data can be downloaded here.](https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view)
 
 The underlying code filters ocean area that satisfies four main conditions for kelp aquaculture: minimum depth for growing, maximum depth for growing, minimum sea surface temperature for growing, and maximum sea surface temperature for growin. Once suitable areas have been determined, Exclusive Economic Zones are ranked by most suitable growing area.
 
 The four conditions used for the analysis fo L. farlowii are:
+
 1. Minimum sea surface temperature: 10 degrees Celsius
 2. Maximum sea surface temperature: 20 degrees Celsius
 3. Minimum sea depth: 7 meters
 4. Maximum sea depth: 50 meters
 
 
-# Clear, consistently formatted figures - I.e. informative axis labels/legends, visually appealing and consistent colors and fonts
+## Mapping potential zones for kelp aquaculture
 
-```{r Fig1, echo = TRUE, fig.height = 6, fig.width = 2, fig.align = 'center'}
+```{r Fig1, echo = FALSE, fig.align = 'center'}
 fishv2(10,20,-7,-50, 'L. farlowii')
 ```
 
-```{r Fig2, echo = TRUE, fig.height = 6, fig.width = 2, fig.align = 'center'}
+```{r Fig2, echo = FALSE,  fig.align = 'center'}
 
 fishv3(10,20,-7,-50, 'L. farlowii')
 ```
 
 
-# Discussion of conclusions, including any potential caveats or future directions
+## Where can kelp go from here?
 
 Based on this analysis, it seems that there is the most potential for L. farlowii aquaculture off the coast of Washington and Southern California. This is based off of current conditions of sea surface temperature, but that will likely change greatly in the coming decades due to climate change. Opportunities in colder waters, such as Central California and Northern California, will likely become much more friendly for kelp growth. 
 
 This analysis is quite limitted, in that it only accounts for two variables related to kelp growth potential. A more in-depth analysis could also cross reference by local industry-readiness, upwelling activity, kelp predator presence, etc. It would also be interesting to look at areas that have been denuded of kelp forest for potential aquaculture, and those areas could be used not only for aquaculture but also kelp forest restoration at the same time.
 
-# References
+## References
+
+NOAA Coral Reef Watch. 2018, updated daily. NOAA Coral Reef Watch Version 3.1 Daily Global 5km Satellite Coral Bleaching Degree Heating Week Product, Jun. 3, 2013-Jun. 2, 2014. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed 2020-09-01 at ftp://ftp.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1/nc/v1.0/daily/dhw/.
+
+Palomares, M.L.D. and D. Pauly. Editors. 2026. SeaLifeBase. World Wide Web electronic publication. www.sealifebase.org, version (06/2026).
+
+GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa
+
+Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. Available online at https://www.marineregions.org/.https://doi.org/10.14284/699

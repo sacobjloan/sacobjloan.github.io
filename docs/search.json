@@ -18,7 +18,7 @@
     "href": "posts.html",
     "title": "My Blog",
     "section": "",
-    "text": "Slopes and Outplantings on Santa Rosa Island\n\n\n\nQUarto\n\nR\n\nMEDS\n\n\n\ndescription\n\n\n\nJacob Sloan\n\n\nNov 29, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Slopes and Outplantings on Santa Rosa Island\n\n\n\nQUarto\n\nR\n\nMEDS\n\n\n\ndescription\n\n\n\nJacob Sloan\n\n\nNov 29, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nKelp Aquaculture Futures on the West Coast\n\n\n\nQUarto\n\nR\n\nMEDS\n\n\n\nThe Kelp Cultivation Industry is Booming, But What Does A Warming Eastern Pacific Ocean Mean For It?\n\n\n\nJacob Sloan\n\n\nNov 29, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/2026-11-29-stats/index.html",
@@ -33,5 +33,54 @@
     "title": "Slopes and Outplantings on Santa Rosa Island",
     "section": "Clean the data",
     "text": "Clean the data\n\n# Only want data from survey ~1 year after planting\nclean15 &lt;- Area15[12:20,]\ncolnames(clean15) &lt;- clean15[1,]\nclean15 &lt;- clean15[-1,-5]\nclean15 &lt;- clean15[,4:(length(clean15) -5)]\nclean15 &lt;- pivot_longer(clean15, cols = 2:length(clean15), names_to = 'species',values_to = 'quantity')\nclean15$Areas &lt;- ifelse(grepl('s',fixed = TRUE, clean15$Areas), 'survey','planted')\nclean15$quantity &lt;- as.numeric(clean15$quantity)\nclean15 &lt;- drop_na(clean15)\n\nclean17 &lt;- Area17[29:39,]\ncolnames(clean17) &lt;- clean17[1,]\nclean17 &lt;- clean17[-1,-5]\nclean17 &lt;- clean17[,4:(length(clean17) -6)]\nclean17 &lt;- pivot_longer(clean17, cols = 2:length(clean17), names_to = 'species',values_to = 'quantity')\nclean17$Areas &lt;- ifelse(grepl('s',fixed = TRUE, clean17$Areas), 'survey','planted')\nclean17$quantity &lt;- as.numeric(clean17$quantity)\nclean17 &lt;- drop_na(clean17)\n\nclean19 &lt;- Area19[22:32,]\ncolnames(clean19) &lt;- clean19[1,]\nclean19 &lt;- clean19[-1,-c(6:7)]\nclean19 &lt;- clean19[,5:(length(clean19) -1)]\nclean19 &lt;- pivot_longer(clean19, cols = 2:length(clean19), names_to = 'species',values_to = 'quantity')\nclean19$Areas &lt;- ifelse(grepl('s',fixed = TRUE, clean19$Areas), 'survey','planted')\nclean19$quantity &lt;- as.numeric(clean19$quantity)\nclean19 &lt;- drop_na(clean19)\n\ncleanG7 &lt;- AreaG7[1:12,]\ncleanG7 &lt;- cleanG7[,-c(4:5)]\ncleanG7 &lt;- cleanG7[,3:(length(cleanG7))]\ncleanG7 &lt;- pivot_longer(cleanG7, cols = 2:length(cleanG7), names_to = 'species',values_to = 'quantity')\ncleanG7$Areas &lt;- ifelse(grepl('s',fixed = TRUE, cleanG7$Areas), 'survey','planted')\ncleanG7$quantity &lt;- as.numeric(cleanG7$quantity)\ncleanG7 &lt;- drop_na(cleanG7)\n\nnorth &lt;- rbind(clean15, clean17)\nnorth$slope &lt;- 'north'\nsouth&lt;- rbind(clean19, cleanG7)\nsouth$slope &lt;- 'south'\n\nanalysis &lt;- rbind(south,north)\nanalysis$species &lt;- ifelse(analysis$species == 'GRST','GRXX',analysis$species)\n\nanalysis &lt;- analysis |&gt; \n    summarise(sum = sum(quantity), .by = c(Areas,slope,species))\n\nplanted &lt;- analysis |&gt; \n    filter(Areas == 'planted') |&gt; \n    arrange(species)\nalive &lt;- analysis |&gt; \n    filter(Areas == 'survey') |&gt; \n    arrange(species)\nalive$survived &lt;- 1\n\ndead &lt;- alive[,1:3]\ndead$sum &lt;- planted$sum - alive$sum\ndead$sum &lt;- ifelse(dead$sum &lt; 0, 0, dead$sum) \ndead$survived &lt;- 0# correcting errors in surveying\n\n\ndead &lt;- dead[rep(row.names(dead), times = dead$sum),]\nalive &lt;- alive[rep(row.names(alive), times = alive$sum),]\ntotal &lt;- rbind(dead,alive)\n\nsumstats &lt;- total |&gt; \n    group_by(slope,species) |&gt; \n    summarise(prop = mean(survived), count = n())\n\n`summarise()` has regrouped the output.\nℹ Summaries were computed grouped by slope and species.\nℹ Output is grouped by slope.\nℹ Use `summarise(.groups = \"drop_last\")` to silence this message.\nℹ Use `summarise(.by = c(slope, species))` for per-operation grouping\n  (`?dplyr::dplyr_by`) instead.\n\nsumstats &lt;- sumstats |&gt; \n    filter(!species %in% c('CEME','CODI'))\n\ntotal &lt;- total |&gt; \n    filter(!species %in% c('CEME','CODI'))\n\npropdif &lt;- data.frame(species = unique(sumstats$species))\npropdif &lt;- propdif |&gt; \n    mutate(SouthMinusNorth = 0)\n\nfor (x in 1:nrow(propdif)){\npropdif$SouthMinusNorth[x] &lt;-  as.numeric(filter(sumstats, (species == propdif$species[x]) & (slope == 'south'))['prop']  -\nfilter(sumstats, (species == propdif$species[x]) & (slope == 'north'))['prop'])\n}"
+  },
+  {
+    "objectID": "posts/2026-12-1-spatial/index.html",
+    "href": "posts/2026-12-1-spatial/index.html",
+    "title": "Kelp Aquaculture Futures on the West Coast",
+    "section": "",
+    "text": "Growing kelp is an increasingly appetizing venture for many parties right now, due to its wide range of uses as a crop and its ability to grow with out much human help. Unfortuantely, ocean temperatures are rising greatly due to climate change and this can seriously affect the burgening kelp farming market. In this analysis we’ll look at a specific kelp species that can resiliently be grown off the West Coast of the US."
+  },
+  {
+    "objectID": "posts/2026-12-1-spatial/index.html#kelp-the-crop-we-really-should-grow",
+    "href": "posts/2026-12-1-spatial/index.html#kelp-the-crop-we-really-should-grow",
+    "title": "Kelp Aquaculture Futures on the West Coast",
+    "section": "Kelp: The crop we really should grow",
+    "text": "Kelp: The crop we really should grow\nAccording to the World Wildlife Fun, kelp has many properties that make it a great crop to grow. These properties include carbon capture, low-carbon food source, storm swell buffering, and can serve as an alternative to plastic. With benefits like these it seems like a no brainer to start farming kelp of our shores, and a large kelp farm was recently fully permitted off the coast of Ventura, CA.\nHowever, kelp rely on nutrient rich cold waters to grow rapidly, and the Pacific Coast of the US is warming due to climate change. Researchers Kübler et al have looked into this and selected a few native kelp species that that believe will cope with the changing environment bettter than others. They focused on experimenting on one species, Laminaria farlowii, which is not yet comercially exploited but has lots of potential. For the rest of this blog we will map potential areas for L. farlowii cultivation and which West Coast economic zones are mostly able to grow it."
+  },
+  {
+    "objectID": "posts/2026-12-1-spatial/index.html#how-this-analysis-was-accomplished",
+    "href": "posts/2026-12-1-spatial/index.html#how-this-analysis-was-accomplished",
+    "title": "Kelp Aquaculture Futures on the West Coast",
+    "section": "How this analysis was accomplished",
+    "text": "How this analysis was accomplished\nData used for this analysis include:\n\nSea surface temperature rasters for years 2008-2012\n\nNOAA’s 5km Daily Global Satellite Sea Surface Temperatur Anomaly v3.1.\n\nBathymetry raster\n\nGeneral Bathymetric Chart of the Oceans (GEBCO)\n\nExclusive Economic Zones of the west coast of US polygons\n\nMarineregions.org\n\n\nAll data can be downloaded here.\nThe underlying code filters ocean area that satisfies four main conditions for kelp aquaculture: minimum depth for growing, maximum depth for growing, minimum sea surface temperature for growing, and maximum sea surface temperature for growin. Once suitable areas have been determined, Exclusive Economic Zones are ranked by most suitable growing area.\nThe four conditions used for the analysis fo L. farlowii are:\n\nMinimum sea surface temperature: 10 degrees Celsius\nMaximum sea surface temperature: 20 degrees Celsius\nMinimum sea depth: 7 meters\nMaximum sea depth: 50 meters"
+  },
+  {
+    "objectID": "posts/2026-12-1-spatial/index.html#mapping-potential-zones-for-kelp-aquaculture",
+    "href": "posts/2026-12-1-spatial/index.html#mapping-potential-zones-for-kelp-aquaculture",
+    "title": "Kelp Aquaculture Futures on the West Coast",
+    "section": "Mapping potential zones for kelp aquaculture",
+    "text": "Mapping potential zones for kelp aquaculture"
+  },
+  {
+    "objectID": "posts/2026-12-1-spatial/index.html#where-can-kelp-go-from-here",
+    "href": "posts/2026-12-1-spatial/index.html#where-can-kelp-go-from-here",
+    "title": "Kelp Aquaculture Futures on the West Coast",
+    "section": "Where can kelp go from here?",
+    "text": "Where can kelp go from here?\nBased on this analysis, it seems that there is the most potential for L. farlowii aquaculture off the coast of Washington and Southern California. This is based off of current conditions of sea surface temperature, but that will likely change greatly in the coming decades due to climate change. Opportunities in colder waters, such as Central California and Northern California, will likely become much more friendly for kelp growth.\nThis analysis is quite limitted, in that it only accounts for two variables related to kelp growth potential. A more in-depth analysis could also cross reference by local industry-readiness, upwelling activity, kelp predator presence, etc. It would also be interesting to look at areas that have been denuded of kelp forest for potential aquaculture, and those areas could be used not only for aquaculture but also kelp forest restoration at the same time."
+  },
+  {
+    "objectID": "posts/2026-12-1-spatial/index.html#references",
+    "href": "posts/2026-12-1-spatial/index.html#references",
+    "title": "Kelp Aquaculture Futures on the West Coast",
+    "section": "References",
+    "text": "References\nNOAA Coral Reef Watch. 2018, updated daily. NOAA Coral Reef Watch Version 3.1 Daily Global 5km Satellite Coral Bleaching Degree Heating Week Product, Jun. 3, 2013-Jun. 2, 2014. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed 2020-09-01 at ftp://ftp.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1/nc/v1.0/daily/dhw/.\nPalomares, M.L.D. and D. Pauly. Editors. 2026. SeaLifeBase. World Wide Web electronic publication. www.sealifebase.org, version (06/2026).\nGEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa\nFlanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. Available online at https://www.marineregions.org/.https://doi.org/10.14284/699"
+  },
+  {
+    "objectID": "posts/2026-12-1-spatial/index.html#kelp-aquaculture-has-an-uncertain-future",
+    "href": "posts/2026-12-1-spatial/index.html#kelp-aquaculture-has-an-uncertain-future",
+    "title": "Kelp Aquaculture Futures on the West Coast",
+    "section": "",
+    "text": "Growing kelp is an increasingly appetizing venture for many parties right now, due to its wide range of uses as a crop and its ability to grow with out much human help. Unfortuantely, ocean temperatures are rising greatly due to climate change and this can seriously affect the burgening kelp farming market. In this analysis we’ll look at a specific kelp species that can resiliently be grown off the West Coast of the US."
   }
 ]

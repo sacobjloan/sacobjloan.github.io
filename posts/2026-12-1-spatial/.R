@@ -4,15 +4,15 @@ library(tmap)
 library(here)
 library(sf)
 
-eez <- st_read('data/wc_regions') # West Coast Economic zones
+eez <- st_read(here('data','wc_regions')) # West Coast Economic zones
 
 bathy <- rast('data/depth.tif') # Depth Raster
 
-sst2008 <- rast('data/average_annual_sst_2008.tif')
-sst2009 <- rast('data/average_annual_sst_2009.tif')
-sst2010 <- rast('data/average_annual_sst_2010.tif')
-sst2011 <- rast('data/average_annual_sst_2011.tif')
-sst2012 <- rast('data/average_annual_sst_2012.tif')
+sst2008 <- rast(here('data','average_annual_sst_2008.tif'))
+sst2009 <- rast(here('data','average_annual_sst_2009.tif'))
+sst2010 <- rast(here('data','average_annual_sst_2010.tif'))
+sst2011 <- rast(here('data','average_annual_sst_2011.tif'))
+sst2012 <- rast(here('data','average_annual_sst_2012.tif'))
 
 sst <- c(sst2008, sst2009, sst2010, sst2011, sst2012) # Surface Temperatures for each year 2008-2012
 
@@ -100,7 +100,7 @@ tm_shape(suitarea) +
         tm_polygons(fill ='suitable_area',
             fill.scale = tm_scale_categorical(values = 'tableau.classic_blue'),
             fill.legend = tm_legend(position = tm_pos_in('right','top'),
-            title = 'Suitable Area km2') +
+            title = 'Suitable Area km2')) +
         tm_basemap('OpenStreetMap.DE') +
         tm_compass(position = tm_pos_in('right','center')) +
         tm_scalebar(position = tm_pos_in('right','bottom')) +
