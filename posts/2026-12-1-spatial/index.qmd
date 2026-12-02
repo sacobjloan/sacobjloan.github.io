@@ -1,0 +1,73 @@
+---
+title: 'Kelp Aquaculture Futures on the West Coast'
+description: 'The Kelp Cultivation Industry is Booming, But What Does A Warming Eastern Pacific Ocean Mean For It?'
+author:
+    - name: Jacob Sloan
+      url: sacobjloan.github.io
+      affiliation: MEDS @ UCSB
+      affiliation-url: ucsb-meds.github.io/
+date: 11-29-2026
+categories: [QUarto, R, MEDS]
+citation:
+    url: sacobjloan.github.io
+image: kelp.jpeg
+draft: false
+---
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+```{r echo= FALSE, message = FALSE} 
+source('posts\2026-12-1-spatial/.R')
+```
+
+# A problem statement or question that your analysis will address
+
+Kelp is a potential boon for the sustainable materials world, but with warming oceans the future of its cultivation on the Western US Coast is unclear.
+
+# Background on why this issue is important (involving an additional reference)
+
+According to the World Wildlife Fun, [kelp has many properties that make it a great crop to grow.](https://www.worldwildlife.org/resources/explainers/wildlife-climate-heroes/why-seaweed-is-a-jack-of-all-trades-in-the-fight-against-climate-change/) These properties include carbon capture, low-carbon food source, storm swell buffering, and can serve as an alternative to plastic. With benefits like these it seems like a no brainer to start farming kelp of our shores, and a [large kelp farm was recently fully permitted off the coast of Ventura, CA.](https://www.fisheries.noaa.gov/feature-story/first-farm-permitted-california-aquaculture-opportunity-area)
+
+However, kelp rely on nutrient rich cold waters to grow rapidly, and the Pacific Coast of the US is warming due to climate change. [Researchers Kübler et al have looked into this and selected a few native kelp species that that believe will cope with the changing environment bettter than others.](https://onlinelibrary.wiley.com/doi/full/10.1111/jwas.12794) They focused on experimenting on one species, Laminaria farlowii, which is not yet comercially exploited but has lots of potential. For the rest of this blog we will map potential areas for L. farlowii cultivation and which West Coast economic zones are mostly able to grow it.
+
+# Explanation of the data sources, analyses, and results
+
+Data used for this analysis include:
+- Sea surface temperature rasters for years 2008-2012
+    - NOAA’s 5km Daily Global Satellite Sea Surface Temperatur Anomaly v3.1.
+- Bathymetry raster
+    - General Bathymetric Chart of the Oceans (GEBCO)
+- Exclusive Economic Zones of the west coast of US polygons
+    - Marineregions.org
+
+[All data can be downloaded here.](https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view)
+
+The underlying code filters ocean area that satisfies four main conditions for kelp aquaculture: minimum depth for growing, maximum depth for growing, minimum sea surface temperature for growing, and maximum sea surface temperature for growin. Once suitable areas have been determined, Exclusive Economic Zones are ranked by most suitable growing area.
+
+The four conditions used for the analysis fo L. farlowii are:
+1. Minimum sea surface temperature: 10 degrees Celsius
+2. Maximum sea surface temperature: 20 degrees Celsius
+3. Minimum sea depth: 7 meters
+4. Maximum sea depth: 50 meters
+
+
+# Clear, consistently formatted figures - I.e. informative axis labels/legends, visually appealing and consistent colors and fonts
+
+```{r Fig1, echo = TRUE, fig.height = 6, fig.width = 2, fig.align = 'center'}
+fishv2(10,20,-7,-50, 'L. farlowii')
+```
+
+```{r Fig2, echo = TRUE, fig.height = 6, fig.width = 2, fig.align = 'center'}
+
+fishv3(10,20,-7,-50, 'L. farlowii')
+```
+
+
+# Discussion of conclusions, including any potential caveats or future directions
+
+Based on this analysis, it seems that there is the most potential for L. farlowii aquaculture off the coast of Washington and Southern California. This is based off of current conditions of sea surface temperature, but that will likely change greatly in the coming decades due to climate change. Opportunities in colder waters, such as Central California and Northern California, will likely become much more friendly for kelp growth. 
+
+This analysis is quite limitted, in that it only accounts for two variables related to kelp growth potential. A more in-depth analysis could also cross reference by local industry-readiness, upwelling activity, kelp predator presence, etc. It would also be interesting to look at areas that have been denuded of kelp forest for potential aquaculture, and those areas could be used not only for aquaculture but also kelp forest restoration at the same time.
+
+# References
