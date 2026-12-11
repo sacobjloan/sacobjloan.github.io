@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Jacob Sloan">
-<meta name="dcterms.date" content="2026-11-29">
-<meta name="description" content="The Kelp Cultivation Industry is Booming, But What Does A Warming Eastern Pacific Ocean Mean For It?">
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="Kelp is the hottest ocean grown crop right now, but which species is best on the West Coast?">
 
 <title>Kelp Aquaculture Futures on the West Coast – Jacob Sloan</title>
 <style>
@@ -162,7 +162,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <h1 class="title">Kelp Aquaculture Futures on the West Coast</h1>
                   <div>
         <div class="description">
-          The Kelp Cultivation Industry is Booming, But What Does A Warming Eastern Pacific Ocean Mean For It?
+          Kelp is the hottest ocean grown crop right now, but which species is best on the West Coast?
         </div>
       </div>
                           <div class="quarto-categories">
@@ -195,7 +195,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">November 29, 2026</p>
+        <p class="date">December 11, 2026</p>
       </div>
     </div>
     
@@ -296,6 +296,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-packages-data-and-clean" class="level3">
 <h3 class="anchored" data-anchor-id="load-packages-data-and-clean">Load packages, data, and clean</h3>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>eez <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">here</span>(<span class="st">'data'</span>,<span class="st">'wc_regions'</span>)) <span class="co"># West Coast Economic zones</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Reading layer `wc_regions_clean' from data source 
   `/home/jacobsloan/sacobjloan.github.io/data/wc_regions' using driver `ESRI Shapefile'
@@ -305,50 +313,68 @@ Dimension:     XY
 Bounding box:  xmin: -129.1635 ymin: 30.542 xmax: -117.097 ymax: 49.00031
 Geodetic CRS:  WGS 84</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>bathy <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">'data'</span>,<span class="st">'depth.tif'</span>)) <span class="co"># Depth Raster</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>sst2008 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">'data'</span>,<span class="st">'average_annual_sst_2008.tif'</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>sst2009 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">'data'</span>,<span class="st">'average_annual_sst_2009.tif'</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>sst2010 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">'data'</span>,<span class="st">'average_annual_sst_2010.tif'</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>sst2011 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">'data'</span>,<span class="st">'average_annual_sst_2011.tif'</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>sst2012 <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">here</span>(<span class="st">'data'</span>,<span class="st">'average_annual_sst_2012.tif'</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>sst <span class="ot">&lt;-</span> <span class="fu">c</span>(sst2008, sst2009, sst2010, sst2011, sst2012) <span class="co"># Surface Temperatures for each year 2008-2012</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>sstmean <span class="ot">&lt;-</span> <span class="fu">mean</span>(sst, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">-</span> <span class="fl">273.15</span> <span class="co"># Average the temperatures, then convert to celsius by subtracting 273.15</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>bathycrop <span class="ot">&lt;-</span> <span class="fu">crop</span>(bathy,<span class="fu">ext</span>(sstmean)) <span class="co"># Crop the bathymetry data using the extent of the sea surface temperature data</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>bathy_resample <span class="ot">&lt;-</span> <span class="fu">resample</span>(bathycrop, sstmean, <span class="at">method =</span> <span class="st">'bilinear'</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>bathy_resample <span class="ot">&lt;-</span> <span class="fu">project</span>(bathy_resample,<span class="fu">crs</span>(sstmean)) <span class="co"># Match CRS's</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>eez <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(eez, <span class="fu">crs</span>(sstmean))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="build-the-function" class="level3">
 <h3 class="anchored" data-anchor-id="build-the-function">Build the function</h3>
 <p>Now that the data is ready to work with, we can build the function.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>can_we_grow_this_fish <span class="ot">&lt;-</span> <span class="cf">function</span>(tempmin, tempmax, depthmin, depthmax, <span class="at">species =</span> <span class="st">'species'</span>) {</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for temperature</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    temp <span class="ot">&lt;-</span> sstmean</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    temp[temp <span class="sc">&lt;</span> tempmin <span class="sc">|</span> temp <span class="sc">&gt;</span> tempmax] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    temp[<span class="fu">not.na</span>(temp)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for depth</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    depth <span class="ot">&lt;-</span> bathy_resample</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    depth[depth <span class="sc">&lt;</span> depthmax <span class="sc">|</span> depth <span class="sc">&gt;</span> depthmin] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    depth[<span class="fu">not.na</span>(depth)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Combine rasters</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    place <span class="ot">&lt;-</span> temp <span class="sc">*</span> depth</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find area of suitable area by EEZ</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    byeez <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    poly <span class="ot">&lt;-</span> <span class="fu">as.polygons</span>(<span class="fu">mask</span>(place,eez[x,])) <span class="sc">|&gt;</span> </span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_as_sf</span>()</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_area</span>(poly[<span class="dv">1</span>,])</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Farmable area by EEZ </span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    suitarea <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">c</span>(<span class="fu">byeez</span>(<span class="dv">1</span>), <span class="fu">byeez</span>(<span class="dv">2</span>), <span class="fu">byeez</span>(<span class="dv">3</span>), <span class="fu">byeez</span>(<span class="dv">4</span>), <span class="fu">byeez</span>(<span class="dv">5</span>))) <span class="sc">|&gt;</span> </span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">as.numeric</span>(suitable_area<span class="sc">/</span> <span class="dv">1000000</span>))</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Map</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(suitarea) <span class="sc">+</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_polygons</span>(<span class="at">fill =</span><span class="st">'suitable_area'</span>,</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>            <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> <span class="st">'tableau.classic_blue'</span>),</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>            <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>,<span class="at">pos.v =</span> <span class="st">'top'</span>),</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">'Suitable Area km2'</span>)) <span class="sc">+</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_basemap</span>(<span class="st">'OpenStreetMap.DE'</span>) <span class="sc">+</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_title</span>(<span class="fu">paste</span>(species,<span class="st">'Aquaculture Area </span><span class="sc">\n</span><span class="st"> by West Coast EEZ'</span>)) <span class="sc">+</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>, <span class="at">pos.v =</span> <span class="st">'top'</span>,<span class="at">align.v =</span> <span class="st">'bottom'</span>)) <span class="sc">+</span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>, <span class="at">pos.v =</span> <span class="st">'top'</span>,<span class="at">align.v =</span> <span class="st">'bottom'</span>))</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>can_we_grow_this_fish <span class="ot">&lt;-</span> <span class="cf">function</span>(tempmin, tempmax, depthmin, depthmax, <span class="at">species =</span> <span class="st">'species'</span>) {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for temperature</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    temp <span class="ot">&lt;-</span> sstmean</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    temp[temp <span class="sc">&lt;</span> tempmin <span class="sc">|</span> temp <span class="sc">&gt;</span> tempmax] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    temp[<span class="fu">not.na</span>(temp)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for depth</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    depth <span class="ot">&lt;-</span> bathy_resample</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    depth[depth <span class="sc">&lt;</span> depthmax <span class="sc">|</span> depth <span class="sc">&gt;</span> depthmin] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    depth[<span class="fu">not.na</span>(depth)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Combine rasters</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    place <span class="ot">&lt;-</span> temp <span class="sc">*</span> depth</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find area of suitable area by EEZ</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    byeez <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    poly <span class="ot">&lt;-</span> <span class="fu">as.polygons</span>(<span class="fu">mask</span>(place,eez[x,])) <span class="sc">|&gt;</span> </span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_as_sf</span>()</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_area</span>(poly[<span class="dv">1</span>,])</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Farmable area by EEZ </span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    suitarea <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">c</span>(<span class="fu">byeez</span>(<span class="dv">1</span>), <span class="fu">byeez</span>(<span class="dv">2</span>), <span class="fu">byeez</span>(<span class="dv">3</span>), <span class="fu">byeez</span>(<span class="dv">4</span>), <span class="fu">byeez</span>(<span class="dv">5</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">as.numeric</span>(suitable_area<span class="sc">/</span> <span class="dv">1000000</span>))</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Map</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(suitarea) <span class="sc">+</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_polygons</span>(<span class="at">fill =</span><span class="st">'suitable_area'</span>,</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>            <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> <span class="st">'tableau.classic_blue'</span>),</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>            <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>,<span class="at">pos.v =</span> <span class="st">'top'</span>),</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">'Suitable Area km2'</span>)) <span class="sc">+</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_basemap</span>(<span class="st">'OpenStreetMap.DE'</span>) <span class="sc">+</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_title</span>(<span class="fu">paste</span>(species,<span class="st">'Aquaculture Area </span><span class="sc">\n</span><span class="st"> by West Coast EEZ'</span>)) <span class="sc">+</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>, <span class="at">pos.v =</span> <span class="st">'top'</span>,<span class="at">align.v =</span> <span class="st">'bottom'</span>)) <span class="sc">+</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>, <span class="at">pos.v =</span> <span class="st">'top'</span>,<span class="at">align.v =</span> <span class="st">'bottom'</span>))</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="check-bull-kelp-and-sugar-kelp-aquaculture-opportunities-on-the-west-coast" class="level3">
@@ -364,9 +390,9 @@ Geodetic CRS:  WGS 84</code></pre>
 <li>Temperature between 4-13</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapping Bull Kelp</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">can_we_grow_this_fish</span>(<span class="dv">4</span>,<span class="dv">15</span>,<span class="sc">-</span><span class="dv">3</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Bull Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapping Bull Kelp</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">can_we_grow_this_fish</span>(<span class="dv">4</span>,<span class="dv">15</span>,<span class="sc">-</span><span class="dv">3</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Bull Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -376,9 +402,9 @@ Geodetic CRS:  WGS 84</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapping Sugar Kelp</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">can_we_grow_this_fish</span>(<span class="dv">4</span>,<span class="dv">13</span>,<span class="sc">-</span><span class="dv">2</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Sugar Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapping Sugar Kelp</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">can_we_grow_this_fish</span>(<span class="dv">4</span>,<span class="dv">13</span>,<span class="sc">-</span><span class="dv">2</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Sugar Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -392,63 +418,63 @@ Geodetic CRS:  WGS 84</code></pre>
 <h3 class="anchored" data-anchor-id="create-table-with-aquaculture-area-by-species">Create table with aquaculture area by species</h3>
 <p>Now we can create a similar but different function to display the potential aquaculture area by exclusive economic zone using the gt package.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>table_aquaculture <span class="ot">&lt;-</span> <span class="cf">function</span>(tempmin, tempmax, depthmin, depthmax, <span class="at">species =</span> <span class="st">'species'</span>) {</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for temperature</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    temp <span class="ot">&lt;-</span> sstmean</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    temp[temp <span class="sc">&lt;</span> tempmin <span class="sc">|</span> temp <span class="sc">&gt;</span> tempmax] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    temp[<span class="fu">not.na</span>(temp)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for depth</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    depth <span class="ot">&lt;-</span> bathy_resample</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    depth[depth <span class="sc">&lt;</span> depthmax <span class="sc">|</span> depth <span class="sc">&gt;</span> depthmin] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    depth[<span class="fu">not.na</span>(depth)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Combine rasters</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    place <span class="ot">&lt;-</span> temp <span class="sc">*</span> depth</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find area of suitable area by EEZ</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    byeez <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    poly <span class="ot">&lt;-</span> <span class="fu">as.polygons</span>(<span class="fu">mask</span>(place,eez[x,])) <span class="sc">|&gt;</span> </span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_as_sf</span>()</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_area</span>(poly[<span class="dv">1</span>,])</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Farmable area by EEZ </span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    suitarea <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">c</span>(<span class="fu">byeez</span>(<span class="dv">1</span>), <span class="fu">byeez</span>(<span class="dv">2</span>), <span class="fu">byeez</span>(<span class="dv">3</span>), <span class="fu">byeez</span>(<span class="dv">4</span>), <span class="fu">byeez</span>(<span class="dv">5</span>))) <span class="sc">|&gt;</span> </span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">as.numeric</span>(suitable_area<span class="sc">/</span> <span class="dv">1000000</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(rgn, suitable_area) <span class="sc">|&gt;</span> </span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">EEZ =</span> rgn, <span class="st">'area in km2'</span> <span class="ot">=</span> suitable_area)</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="fu">gt</span>(suitarea) <span class="sc">|&gt;</span>  <span class="co"># Using the gt package to create a nice table</span></span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="fu">paste</span>(species,<span class="st">' suitable area by EEZ'</span>)) </span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>table_aquaculture <span class="ot">&lt;-</span> <span class="cf">function</span>(tempmin, tempmax, depthmin, depthmax, <span class="at">species =</span> <span class="st">'species'</span>) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for temperature</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    temp <span class="ot">&lt;-</span> sstmean</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    temp[temp <span class="sc">&lt;</span> tempmin <span class="sc">|</span> temp <span class="sc">&gt;</span> tempmax] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    temp[<span class="fu">not.na</span>(temp)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for depth</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    depth <span class="ot">&lt;-</span> bathy_resample</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    depth[depth <span class="sc">&lt;</span> depthmax <span class="sc">|</span> depth <span class="sc">&gt;</span> depthmin] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    depth[<span class="fu">not.na</span>(depth)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Combine rasters</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    place <span class="ot">&lt;-</span> temp <span class="sc">*</span> depth</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find area of suitable area by EEZ</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    byeez <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    poly <span class="ot">&lt;-</span> <span class="fu">as.polygons</span>(<span class="fu">mask</span>(place,eez[x,])) <span class="sc">|&gt;</span> </span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_as_sf</span>()</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_area</span>(poly[<span class="dv">1</span>,])</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Farmable area by EEZ </span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    suitarea <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">c</span>(<span class="fu">byeez</span>(<span class="dv">1</span>), <span class="fu">byeez</span>(<span class="dv">2</span>), <span class="fu">byeez</span>(<span class="dv">3</span>), <span class="fu">byeez</span>(<span class="dv">4</span>), <span class="fu">byeez</span>(<span class="dv">5</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">as.numeric</span>(suitable_area<span class="sc">/</span> <span class="dv">1000000</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(rgn, suitable_area) <span class="sc">|&gt;</span> </span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">EEZ =</span> rgn, <span class="st">'area in km2'</span> <span class="ot">=</span> suitable_area)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="fu">gt</span>(suitarea) <span class="sc">|&gt;</span>  <span class="co"># Using the gt package to create a nice table</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="fu">paste</span>(species,<span class="st">' suitable area by EEZ'</span>)) </span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now we can look at Bull Kelp</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table_aquaculture</span>(<span class="dv">4</span>,<span class="dv">15</span>,<span class="sc">-</span><span class="dv">3</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Bull Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table_aquaculture</span>(<span class="dv">4</span>,<span class="dv">15</span>,<span class="sc">-</span><span class="dv">3</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Bull Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="rmsryajwqd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rmsryajwqd table {
+<div id="mfvbxdqrkb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mfvbxdqrkb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rmsryajwqd thead, #rmsryajwqd tbody, #rmsryajwqd tfoot, #rmsryajwqd tr, #rmsryajwqd td, #rmsryajwqd th {
+#mfvbxdqrkb thead, #mfvbxdqrkb tbody, #mfvbxdqrkb tfoot, #mfvbxdqrkb tr, #mfvbxdqrkb td, #mfvbxdqrkb th {
   border-style: none;
 }
 
-#rmsryajwqd p {
+#mfvbxdqrkb p {
   margin: 0;
   padding: 0;
 }
 
-#rmsryajwqd .gt_table {
+#mfvbxdqrkb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -474,12 +500,12 @@ Geodetic CRS:  WGS 84</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_caption {
+#mfvbxdqrkb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rmsryajwqd .gt_title {
+#mfvbxdqrkb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -491,7 +517,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-bottom-width: 0;
 }
 
-#rmsryajwqd .gt_subtitle {
+#mfvbxdqrkb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -503,7 +529,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-top-width: 0;
 }
 
-#rmsryajwqd .gt_heading {
+#mfvbxdqrkb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -515,13 +541,13 @@ Geodetic CRS:  WGS 84</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_bottom_border {
+#mfvbxdqrkb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_col_headings {
+#mfvbxdqrkb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -536,7 +562,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_col_heading {
+#mfvbxdqrkb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -556,7 +582,7 @@ Geodetic CRS:  WGS 84</code></pre>
   overflow-x: hidden;
 }
 
-#rmsryajwqd .gt_column_spanner_outer {
+#mfvbxdqrkb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -568,15 +594,15 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 4px;
 }
 
-#rmsryajwqd .gt_column_spanner_outer:first-child {
+#mfvbxdqrkb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rmsryajwqd .gt_column_spanner_outer:last-child {
+#mfvbxdqrkb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rmsryajwqd .gt_column_spanner {
+#mfvbxdqrkb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -588,11 +614,11 @@ Geodetic CRS:  WGS 84</code></pre>
   width: 100%;
 }
 
-#rmsryajwqd .gt_spanner_row {
+#mfvbxdqrkb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rmsryajwqd .gt_group_heading {
+#mfvbxdqrkb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -618,7 +644,7 @@ Geodetic CRS:  WGS 84</code></pre>
   text-align: left;
 }
 
-#rmsryajwqd .gt_empty_group_heading {
+#mfvbxdqrkb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -633,15 +659,15 @@ Geodetic CRS:  WGS 84</code></pre>
   vertical-align: middle;
 }
 
-#rmsryajwqd .gt_from_md > :first-child {
+#mfvbxdqrkb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rmsryajwqd .gt_from_md > :last-child {
+#mfvbxdqrkb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rmsryajwqd .gt_row {
+#mfvbxdqrkb .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -660,7 +686,7 @@ Geodetic CRS:  WGS 84</code></pre>
   overflow-x: hidden;
 }
 
-#rmsryajwqd .gt_stub {
+#mfvbxdqrkb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -673,7 +699,7 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#rmsryajwqd .gt_stub_row_group {
+#mfvbxdqrkb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -687,15 +713,15 @@ Geodetic CRS:  WGS 84</code></pre>
   vertical-align: top;
 }
 
-#rmsryajwqd .gt_row_group_first td {
+#mfvbxdqrkb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rmsryajwqd .gt_row_group_first th {
+#mfvbxdqrkb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rmsryajwqd .gt_summary_row {
+#mfvbxdqrkb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -705,16 +731,16 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#rmsryajwqd .gt_first_summary_row {
+#mfvbxdqrkb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_first_summary_row.thick {
+#mfvbxdqrkb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rmsryajwqd .gt_last_summary_row {
+#mfvbxdqrkb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -724,7 +750,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_grand_summary_row {
+#mfvbxdqrkb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -734,7 +760,7 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#rmsryajwqd .gt_first_grand_summary_row {
+#mfvbxdqrkb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -744,7 +770,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_last_grand_summary_row_top {
+#mfvbxdqrkb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -754,11 +780,11 @@ Geodetic CRS:  WGS 84</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_striped {
+#mfvbxdqrkb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rmsryajwqd .gt_table_body {
+#mfvbxdqrkb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -767,7 +793,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_footnotes {
+#mfvbxdqrkb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -781,7 +807,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_footnote {
+#mfvbxdqrkb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -790,7 +816,7 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#rmsryajwqd .gt_sourcenotes {
+#mfvbxdqrkb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -804,7 +830,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#rmsryajwqd .gt_sourcenote {
+#mfvbxdqrkb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -812,72 +838,72 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#rmsryajwqd .gt_left {
+#mfvbxdqrkb .gt_left {
   text-align: left;
 }
 
-#rmsryajwqd .gt_center {
+#mfvbxdqrkb .gt_center {
   text-align: center;
 }
 
-#rmsryajwqd .gt_right {
+#mfvbxdqrkb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rmsryajwqd .gt_font_normal {
+#mfvbxdqrkb .gt_font_normal {
   font-weight: normal;
 }
 
-#rmsryajwqd .gt_font_bold {
+#mfvbxdqrkb .gt_font_bold {
   font-weight: bold;
 }
 
-#rmsryajwqd .gt_font_italic {
+#mfvbxdqrkb .gt_font_italic {
   font-style: italic;
 }
 
-#rmsryajwqd .gt_super {
+#mfvbxdqrkb .gt_super {
   font-size: 65%;
 }
 
-#rmsryajwqd .gt_footnote_marks {
+#mfvbxdqrkb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rmsryajwqd .gt_asterisk {
+#mfvbxdqrkb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rmsryajwqd .gt_indent_1 {
+#mfvbxdqrkb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rmsryajwqd .gt_indent_2 {
+#mfvbxdqrkb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rmsryajwqd .gt_indent_3 {
+#mfvbxdqrkb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rmsryajwqd .gt_indent_4 {
+#mfvbxdqrkb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rmsryajwqd .gt_indent_5 {
+#mfvbxdqrkb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rmsryajwqd .katex-display {
+#mfvbxdqrkb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rmsryajwqd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mfvbxdqrkb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -921,25 +947,25 @@ Geodetic CRS:  WGS 84</code></pre>
 </div>
 <p>And now Sugar Kelp</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table_aquaculture</span>(<span class="dv">4</span>,<span class="dv">13</span>,<span class="sc">-</span><span class="dv">2</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Sugar Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table_aquaculture</span>(<span class="dv">4</span>,<span class="dv">13</span>,<span class="sc">-</span><span class="dv">2</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Sugar Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="qibtimfhyz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qibtimfhyz table {
+<div id="zemggjxnrs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#zemggjxnrs table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qibtimfhyz thead, #qibtimfhyz tbody, #qibtimfhyz tfoot, #qibtimfhyz tr, #qibtimfhyz td, #qibtimfhyz th {
+#zemggjxnrs thead, #zemggjxnrs tbody, #zemggjxnrs tfoot, #zemggjxnrs tr, #zemggjxnrs td, #zemggjxnrs th {
   border-style: none;
 }
 
-#qibtimfhyz p {
+#zemggjxnrs p {
   margin: 0;
   padding: 0;
 }
 
-#qibtimfhyz .gt_table {
+#zemggjxnrs .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -965,12 +991,12 @@ Geodetic CRS:  WGS 84</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_caption {
+#zemggjxnrs .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qibtimfhyz .gt_title {
+#zemggjxnrs .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -982,7 +1008,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-bottom-width: 0;
 }
 
-#qibtimfhyz .gt_subtitle {
+#zemggjxnrs .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -994,7 +1020,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-top-width: 0;
 }
 
-#qibtimfhyz .gt_heading {
+#zemggjxnrs .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1006,13 +1032,13 @@ Geodetic CRS:  WGS 84</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_bottom_border {
+#zemggjxnrs .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_col_headings {
+#zemggjxnrs .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1027,7 +1053,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_col_heading {
+#zemggjxnrs .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1047,7 +1073,7 @@ Geodetic CRS:  WGS 84</code></pre>
   overflow-x: hidden;
 }
 
-#qibtimfhyz .gt_column_spanner_outer {
+#zemggjxnrs .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1059,15 +1085,15 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 4px;
 }
 
-#qibtimfhyz .gt_column_spanner_outer:first-child {
+#zemggjxnrs .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qibtimfhyz .gt_column_spanner_outer:last-child {
+#zemggjxnrs .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qibtimfhyz .gt_column_spanner {
+#zemggjxnrs .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1079,11 +1105,11 @@ Geodetic CRS:  WGS 84</code></pre>
   width: 100%;
 }
 
-#qibtimfhyz .gt_spanner_row {
+#zemggjxnrs .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qibtimfhyz .gt_group_heading {
+#zemggjxnrs .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1109,7 +1135,7 @@ Geodetic CRS:  WGS 84</code></pre>
   text-align: left;
 }
 
-#qibtimfhyz .gt_empty_group_heading {
+#zemggjxnrs .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1124,15 +1150,15 @@ Geodetic CRS:  WGS 84</code></pre>
   vertical-align: middle;
 }
 
-#qibtimfhyz .gt_from_md > :first-child {
+#zemggjxnrs .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qibtimfhyz .gt_from_md > :last-child {
+#zemggjxnrs .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qibtimfhyz .gt_row {
+#zemggjxnrs .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1151,7 +1177,7 @@ Geodetic CRS:  WGS 84</code></pre>
   overflow-x: hidden;
 }
 
-#qibtimfhyz .gt_stub {
+#zemggjxnrs .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1164,7 +1190,7 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#qibtimfhyz .gt_stub_row_group {
+#zemggjxnrs .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1178,15 +1204,15 @@ Geodetic CRS:  WGS 84</code></pre>
   vertical-align: top;
 }
 
-#qibtimfhyz .gt_row_group_first td {
+#zemggjxnrs .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qibtimfhyz .gt_row_group_first th {
+#zemggjxnrs .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qibtimfhyz .gt_summary_row {
+#zemggjxnrs .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1196,16 +1222,16 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#qibtimfhyz .gt_first_summary_row {
+#zemggjxnrs .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_first_summary_row.thick {
+#zemggjxnrs .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qibtimfhyz .gt_last_summary_row {
+#zemggjxnrs .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1215,7 +1241,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_grand_summary_row {
+#zemggjxnrs .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1225,7 +1251,7 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#qibtimfhyz .gt_first_grand_summary_row {
+#zemggjxnrs .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1235,7 +1261,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_last_grand_summary_row_top {
+#zemggjxnrs .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1245,11 +1271,11 @@ Geodetic CRS:  WGS 84</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_striped {
+#zemggjxnrs .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qibtimfhyz .gt_table_body {
+#zemggjxnrs .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1258,7 +1284,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_footnotes {
+#zemggjxnrs .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1272,7 +1298,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_footnote {
+#zemggjxnrs .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1281,7 +1307,7 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#qibtimfhyz .gt_sourcenotes {
+#zemggjxnrs .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1295,7 +1321,7 @@ Geodetic CRS:  WGS 84</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#qibtimfhyz .gt_sourcenote {
+#zemggjxnrs .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1303,72 +1329,72 @@ Geodetic CRS:  WGS 84</code></pre>
   padding-right: 5px;
 }
 
-#qibtimfhyz .gt_left {
+#zemggjxnrs .gt_left {
   text-align: left;
 }
 
-#qibtimfhyz .gt_center {
+#zemggjxnrs .gt_center {
   text-align: center;
 }
 
-#qibtimfhyz .gt_right {
+#zemggjxnrs .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qibtimfhyz .gt_font_normal {
+#zemggjxnrs .gt_font_normal {
   font-weight: normal;
 }
 
-#qibtimfhyz .gt_font_bold {
+#zemggjxnrs .gt_font_bold {
   font-weight: bold;
 }
 
-#qibtimfhyz .gt_font_italic {
+#zemggjxnrs .gt_font_italic {
   font-style: italic;
 }
 
-#qibtimfhyz .gt_super {
+#zemggjxnrs .gt_super {
   font-size: 65%;
 }
 
-#qibtimfhyz .gt_footnote_marks {
+#zemggjxnrs .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qibtimfhyz .gt_asterisk {
+#zemggjxnrs .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qibtimfhyz .gt_indent_1 {
+#zemggjxnrs .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qibtimfhyz .gt_indent_2 {
+#zemggjxnrs .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qibtimfhyz .gt_indent_3 {
+#zemggjxnrs .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qibtimfhyz .gt_indent_4 {
+#zemggjxnrs .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qibtimfhyz .gt_indent_5 {
+#zemggjxnrs .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qibtimfhyz .katex-display {
+#zemggjxnrs .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qibtimfhyz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#zemggjxnrs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1433,13 +1459,13 @@ Geodetic CRS:  WGS 84</code></pre>
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{sloan2026,
   author = {Sloan, Jacob},
   title = {Kelp {Aquaculture} {Futures} on the {West} {Coast}},
-  date = {2026-11-29},
+  date = {2026-12-11},
   url = {sacobjloan.github.io},
   langid = {en}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-sloan2026" class="csl-entry quarto-appendix-citeas" role="listitem">
 Sloan, Jacob. 2026. <span>“Kelp Aquaculture Futures on the West
-Coast.”</span> November 29. <a href="https://sacobjloan.github.io">sacobjloan.github.io</a>.
+Coast.”</span> December 11. <a href="https://sacobjloan.github.io">sacobjloan.github.io</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

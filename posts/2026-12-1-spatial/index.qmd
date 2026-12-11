@@ -1,12 +1,12 @@
 ---
 title: 'Kelp Aquaculture Futures on the West Coast'
-description: 'The Kelp Cultivation Industry is Booming, But What Does A Warming Eastern Pacific Ocean Mean For It?'
+description: 'Kelp is the hottest ocean grown crop right now, but which species is best on the West Coast?'
 author:
     - name: Jacob Sloan
       url: sacobjloan.github.io
       affiliation: MEDS @ UCSB
       affiliation-url: ucsb-meds.github.io/
-date: 11-29-2026
+date: 12-11-2026
 categories: [Quarto, R, MEDS]
 citation:
     url: sacobjloan.github.io
@@ -80,7 +80,7 @@ To build this function, we will need to take the following steps:
 
 ### Load packages, data, and clean
 
-```{r echo=FALSE, message=FALSE} 
+```{r} 
 
 library(tidyverse)
 library(terra)
