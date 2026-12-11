@@ -17,122 +17,6 @@ draft: false
 knitr::opts_chunk$set(warning = FALSE, message = FALSE)
 ```
 
-```{r echo=FALSE, message=FALSE, results = 'hide'} 
-
-library(tidyverse)
-library(terra)
-library(tmap)
-library(here)
-library(sf)
-
-eez <- st_read(here('data','wc_regions')) # West Coast Economic zones
-
-bathy <- rast(here('data','depth.tif')) # Depth Raster
-
-sst2008 <- rast(here('data','average_annual_sst_2008.tif'))
-sst2009 <- rast(here('data','average_annual_sst_2009.tif'))
-sst2010 <- rast(here('data','average_annual_sst_2010.tif'))
-sst2011 <- rast(here('data','average_annual_sst_2011.tif'))
-sst2012 <- rast(here('data','average_annual_sst_2012.tif'))
-
-sst <- c(sst2008, sst2009, sst2010, sst2011, sst2012) # Surface Temperatures for each year 2008-2012
-
-sstmean <- mean(sst, na.rm = TRUE) - 273.15 
-
-bathycrop <- crop(bathy,ext(sstmean))
-
-bathy_resample <- resample(bathycrop, sstmean, method = 'bilinear')
-
-bathy_resample <- project(bathy_resample,crs(sstmean))
-eez <- st_transform(eez, crs(sstmean))
-
-crs(bathy_resample) == crs(sstmean)
-st_crs(bathy_resample) == st_crs(eez)
-
-can_we_grow_this_fish <- function(tempmin, tempmax, depthmin, depthmax, species = 'species') {
-
-    # Subset map for temperature
-    temp <- sstmean
-    temp[temp < tempmin | temp > tempmax] <- NA
-    temp[not.na(temp)] <- 1
-
-    # Subset map for depth
-    depth <- bathy_resample
-    depth[depth < depthmax | depth > depthmin] <- NA
-    depth[not.na(depth)] <- 1
-
-    # Combine rasters
-    place <- temp * depth
-
-    # Find area of suitable area by EEZ
-    byeez <- function(x) {
-    poly <- as.polygons(mask(place,eez[x,])) |> 
-        st_as_sf()
-    st_area(poly[1,])
-    }
-
-    # Farmable area by EEZ 
-    suitarea <- eez |> 
-    mutate(suitable_area = c(byeez(1), byeez(2), byeez(3), byeez(4), byeez(5))) |> 
-    mutate(suitable_area = as.numeric(suitable_area/ 1000000))
-
-    # Map
-    tm_shape(suitarea) +
-        tm_polygons(fill ='suitable_area',
-            fill.scale = tm_scale_categorical(values = 'tableau.classic_blue'),
-            fill.legend = tm_legend(position = tm_pos_in('left','bottom'),
-            title = 'Suitable Area km2')) +
-        tm_basemap('OpenStreetMap.DE') +
-        tm_title(paste(species,'Aquaculture Area by West Coast EEZ')) +
-        tm_compass(position = tm_pos_in('left','top')) +
-        tm_scalebar(position = tm_pos_in('center','bottom'))
-}
-
-
-fishv2 <- function(tempmin, tempmax, depthmin, depthmax, species = 'species') {
-
-    # Subset map for temperature
-    temp <- sstmean
-    temp[temp < tempmin | temp > tempmax] <- NA
-    temp[not.na(temp)] <- 1
-
-    # Subset map for depth
-    depth <- bathy_resample
-    depth[depth < depthmax | depth > depthmin] <- NA
-    depth[not.na(depth)] <- 1
-
-    # Combine rasters
-    place <- temp * depth
-
-    # Find area of suitable area by EEZ
-    byeez <- function(x) {
-    poly <- as.polygons(mask(place,eez[x,])) |> 
-        st_as_sf()
-    st_area(poly[1,])
-    }
-
-    # Farmable area by EEZ 
-    suitarea <- eez |> 
-    mutate(suitable_area = c(byeez(1), byeez(2), byeez(3), byeez(4), byeez(5))) |> 
-    mutate(suitable_area = as.numeric(suitable_area/ 1000000))
-
-    
-tm_shape(suitarea) +
-        tm_polygons(fill ='suitable_area',
-            fill.scale = tm_scale_categorical(values = 'tableau.classic_blue'),
-            fill.legend = tm_legend(position = tm_pos_in('right','top'),
-            title = 'Suitable Area km2')) +
-        tm_basemap('OpenStreetMap.DE') +
-        tm_compass(position = tm_pos_in('right','center')) +
-        tm_scalebar(position = tm_pos_in('right','bottom')) +
-      tm_layout(panel.show = TRUE, 
-      panel.labels = paste(species,'Potential Aquaculture by EEZ'),
-      panel.label.bg.color = 'white', asp = 0)
-}
-
-
-```
-
 
 ## Kelp aquaculture is good for the environment and should be pursued, but where?
 
@@ -203,6 +87,7 @@ library(terra)
 library(tmap)
 library(here)
 library(sf)
+library(gt)
 
 eez <- st_read(here('data','wc_regions')) # West Coast Economic zones
 
@@ -261,22 +146,115 @@ can_we_grow_this_fish <- function(tempmin, tempmax, depthmin, depthmax, species 
     # Map
     tm_shape(suitarea) +
         tm_polygons(fill ='suitable_area',
-            fill.scale = tm_scale_categorical(values = 'tableau.classic_blue'),
-            fill.legend = tm_legend(position = tm_pos_in('left','bottom'),
+            fill.scale = tm_scale_continuous(values = 'tableau.classic_blue'),
+            fill.legend = tm_legend(position = tm_pos_out(cell.h = 'left',pos.v = 'top'),
             title = 'Suitable Area km2')) +
         tm_basemap('OpenStreetMap.DE') +
-        tm_title(paste(species,'Aquaculture Area by West Coast EEZ')) +
-        tm_compass(position = tm_pos_in('left','top')) +
-        tm_scalebar(position = tm_pos_in('center','bottom'))
+        tm_title(paste(species,'Aquaculture Area \n by West Coast EEZ')) +
+        tm_compass(position = tm_pos_out(cell.h = 'left', pos.v = 'top',align.v = 'bottom')) +
+        tm_scalebar(position = tm_pos_out(cell.h = 'left', pos.v = 'top',align.v = 'bottom'))
 }
 ```
 
+### Check Bull Kelp and Sugar Kelp aquaculture opportunities on the West Coast
+
+For Bull Kelp, the optimal growing condtions are [7]: 
+
+* Depth between 3-10
+* Temperature between 4-15 
+
+For Sugar Kelp, the optimal growing conditions are [8]: 
+
+* Depth between 2-10
+* Temperature between 4-13
+
+
+```{r, fig.dim = c(4,5)}
+# Mapping Bull Kelp
+
+can_we_grow_this_fish(4,15,-3,-10, 'Bull Kelp')
+```
+
+```{r, fig.dim = c(4,5)}
+# Mapping Sugar Kelp
+
+can_we_grow_this_fish(4,13,-2,-10, 'Sugar Kelp')
+```
+
+### Create table with aquaculture area by species
+
+Now we can create a similar but different function to display the potential aquaculture area by exclusive economic zone using the gt package.
+
+```{r}
+table_aquaculture <- function(tempmin, tempmax, depthmin, depthmax, species = 'species') {
+
+    # Subset map for temperature
+    temp <- sstmean
+    temp[temp < tempmin | temp > tempmax] <- NA
+    temp[not.na(temp)] <- 1
+
+    # Subset map for depth
+    depth <- bathy_resample
+    depth[depth < depthmax | depth > depthmin] <- NA
+    depth[not.na(depth)] <- 1
+
+    # Combine rasters
+    place <- temp * depth
+
+    # Find area of suitable area by EEZ
+    byeez <- function(x) {
+    poly <- as.polygons(mask(place,eez[x,])) |> 
+        st_as_sf()
+    st_area(poly[1,])
+    }
+
+    # Farmable area by EEZ 
+    suitarea <- eez |> 
+    mutate(suitable_area = c(byeez(1), byeez(2), byeez(3), byeez(4), byeez(5))) |> 
+    mutate(suitable_area = as.numeric(suitable_area/ 1000000)) |> 
+    st_drop_geometry() |> 
+    select(rgn, suitable_area) |> 
+    rename(EEZ = rgn, 'area in km2' = suitable_area)
+    
+gt(suitarea) |>  # Using the gt package to create a nice table
+    tab_header(title = paste(species,' suitable area by EEZ')) 
+
+
+}
+
+```
+
+Now we can look at Bull Kelp
+
+```{r}
+table_aquaculture(4,15,-3,-10, 'Bull Kelp')
+```
+
+And now Sugar Kelp
+
+```{r}
+table_aquaculture(4,13,-2,-10, 'Sugar Kelp')
+```
+
+## Results, discussion, next steps
+
+Based off the tables and maps, there is lots of room for the kelp aquaculture to grow on the West Coast, primarily in Central California and Washington. It seems that both kelps are mostly equally suited to be grown, but one large consideration is that Bull Kelp is native to the West Coast and sugar kelp is not. Bull Kelp could be farmed and not threaten disturbing the ecosystem greatly due to invasiveness. Although this excercise is fun and somewhat useful, there are many other considerations when it comes to how well suited an area is for growing kelp. Such things include existing aquaculture infrastructure, sea floor type, presence of kelp predators like urchins, local upwelling activity, turbidity, etc. It would be interesting to add more variables to this analysis and see how that changes the results!
+
 ## References
 
-NOAA Coral Reef Watch. 2018, updated daily. NOAA Coral Reef Watch Version 3.1 Daily Global 5km Satellite Coral Bleaching Degree Heating Week Product, Jun. 3, 2013-Jun. 2, 2014. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed 2020-09-01 at ftp://ftp.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1/nc/v1.0/daily/dhw/.
+[1] Fisheries, N. (n.d.). Sugar Kelp: Aquaculture | NOAA Fisheries. https://www.fisheries.noaa.gov/species/sugar-kelp/aquaculture
 
-Palomares, M.L.D. and D. Pauly. Editors. 2026. SeaLifeBase. World Wide Web electronic publication. www.sealifebase.org, version (06/2026).
+[2] What is kelp farming? how it works & why it matters — GreenWave. (n.d.). GreenWave. https://www.greenwave.org/what-is-kelp-farming
 
-GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa
+[3] Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. Available online at https://www.marineregions.org/.https://doi.org/10.14284/699
 
-Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. Available online at https://www.marineregions.org/.https://doi.org/10.14284/699
+[4] NOAA Ocean Exploration. (2023, January 6). What is the “EEZ”? - NOAA Ocean Exploration. https://oceanexplorer.noaa.gov/ocean-fact/useez/
+
+[5] GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa
+
+[6] NOAA Coral Reef Watch. 2019, updated daily. NOAA Coral Reef Watch Version 3.1 Daily 5km Satellite Regional Virtual Station Time Series Data for Southeast Florida, Mar. 12, 2013-Mar. 11, 2014. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed 2020-02-05 at https://coralreefwatch.noaa.gov/product/vs/data.php.
+
+[7] Creative, E. (n.d.). Farming bull kelp: lessons learned and future considerations. Alaska Fisheries Development Foundation. https://afdf.org/research-library/farming-bull-kelp-lessons-learned-and-future-considerations
+
+[8] Ocean Farming Hub. (2022, April 17). Site evaluation: temperature | Getting started: courses | Ocean Farming Hub. https://hub.greenwave.org/lms/lesson-section/temperature/
+

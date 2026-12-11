@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -15,16 +15,54 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -42,10 +80,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e84569e9900b17254fda1fb00a2501cc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ae0a0754e89338959fcc1a8023ce1cfc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -128,7 +166,7 @@ ul.task-list li input[type="checkbox"] {
         </div>
       </div>
                           <div class="quarto-categories">
-                <div class="quarto-category">QUarto</div>
+                <div class="quarto-category">Quarto</div>
                 <div class="quarto-category">R</div>
                 <div class="quarto-category">MEDS</div>
               </div>
@@ -173,11 +211,22 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#kelp-aquaculture-has-an-uncertain-future" id="toc-kelp-aquaculture-has-an-uncertain-future" class="nav-link active" data-scroll-target="#kelp-aquaculture-has-an-uncertain-future">Kelp aquaculture has an uncertain future</a></li>
-  <li><a href="#kelp-the-crop-we-really-should-grow" id="toc-kelp-the-crop-we-really-should-grow" class="nav-link" data-scroll-target="#kelp-the-crop-we-really-should-grow">Kelp: The crop we really should grow</a></li>
-  <li><a href="#how-this-analysis-was-accomplished" id="toc-how-this-analysis-was-accomplished" class="nav-link" data-scroll-target="#how-this-analysis-was-accomplished">How this analysis was accomplished</a></li>
-  <li><a href="#mapping-potential-zones-for-kelp-aquaculture" id="toc-mapping-potential-zones-for-kelp-aquaculture" class="nav-link" data-scroll-target="#mapping-potential-zones-for-kelp-aquaculture">Mapping potential zones for kelp aquaculture</a></li>
-  <li><a href="#where-can-kelp-go-from-here" id="toc-where-can-kelp-go-from-here" class="nav-link" data-scroll-target="#where-can-kelp-go-from-here">Where can kelp go from here?</a></li>
+  <li><a href="#kelp-aquaculture-is-good-for-the-environment-and-should-be-pursued-but-where" id="toc-kelp-aquaculture-is-good-for-the-environment-and-should-be-pursued-but-where" class="nav-link active" data-scroll-target="#kelp-aquaculture-is-good-for-the-environment-and-should-be-pursued-but-where">Kelp aquaculture is good for the environment and should be pursued, but where?</a></li>
+  <li><a href="#why-should-we-grow-kelp" id="toc-why-should-we-grow-kelp" class="nav-link" data-scroll-target="#why-should-we-grow-kelp">Why should we grow kelp?</a></li>
+  <li><a href="#data-sources-used-in-analysis" id="toc-data-sources-used-in-analysis" class="nav-link" data-scroll-target="#data-sources-used-in-analysis">Data sources used in analysis</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a>
+  <ul class="collapse">
+  <li><a href="#why-a-function" id="toc-why-a-function" class="nav-link" data-scroll-target="#why-a-function">Why a function?</a></li>
+  <li><a href="#function-inputs" id="toc-function-inputs" class="nav-link" data-scroll-target="#function-inputs">Function inputs</a></li>
+  </ul></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
+  <ul class="collapse">
+  <li><a href="#load-packages-data-and-clean" id="toc-load-packages-data-and-clean" class="nav-link" data-scroll-target="#load-packages-data-and-clean">Load packages, data, and clean</a></li>
+  <li><a href="#build-the-function" id="toc-build-the-function" class="nav-link" data-scroll-target="#build-the-function">Build the function</a></li>
+  <li><a href="#check-bull-kelp-and-sugar-kelp-aquaculture-opportunities-on-the-west-coast" id="toc-check-bull-kelp-and-sugar-kelp-aquaculture-opportunities-on-the-west-coast" class="nav-link" data-scroll-target="#check-bull-kelp-and-sugar-kelp-aquaculture-opportunities-on-the-west-coast">Check Bull Kelp and Sugar Kelp aquaculture opportunities on the West Coast</a></li>
+  <li><a href="#create-table-with-aquaculture-area-by-species" id="toc-create-table-with-aquaculture-area-by-species" class="nav-link" data-scroll-target="#create-table-with-aquaculture-area-by-species">Create table with aquaculture area by species</a></li>
+  </ul></li>
+  <li><a href="#results-discussion-next-steps" id="toc-results-discussion-next-steps" class="nav-link" data-scroll-target="#results-discussion-next-steps">Results, discussion, next steps</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -189,74 +238,1194 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="kelp-aquaculture-has-an-uncertain-future" class="level2">
-<h2 class="anchored" data-anchor-id="kelp-aquaculture-has-an-uncertain-future">Kelp aquaculture has an uncertain future</h2>
-<p>Growing kelp is an increasingly appetizing venture for many parties right now, due to its wide range of uses as a crop and its ability to grow with out much human help. Unfortuantely, ocean temperatures are rising greatly due to climate change and this can seriously affect the burgening kelp farming market. In this analysis we’ll look at a specific kelp species that can resiliently be grown off the West Coast of the US.</p>
+<section id="kelp-aquaculture-is-good-for-the-environment-and-should-be-pursued-but-where" class="level2">
+<h2 class="anchored" data-anchor-id="kelp-aquaculture-is-good-for-the-environment-and-should-be-pursued-but-where">Kelp aquaculture is good for the environment and should be pursued, but where?</h2>
+<p>The kelp aquaculture is booming right now, and the US West Coast is a perfect place for it with its cold, nutrient rich water. Much like traditional agriculture, location very much matters when it comes to kelp aquaculture and not all West Coast areas are equal when it comes to growing kelp. Finding the areas with suitable depths and water temperatures is crucial for this burgeoning field, and that’s what this analysis hopes to accomplish.</p>
 </section>
-<section id="kelp-the-crop-we-really-should-grow" class="level2">
-<h2 class="anchored" data-anchor-id="kelp-the-crop-we-really-should-grow">Kelp: The crop we really should grow</h2>
-<p>According to the World Wildlife Fun, <a href="https://www.worldwildlife.org/resources/explainers/wildlife-climate-heroes/why-seaweed-is-a-jack-of-all-trades-in-the-fight-against-climate-change/">kelp has many properties that make it a great crop to grow.</a> These properties include carbon capture, low-carbon food source, storm swell buffering, and can serve as an alternative to plastic. With benefits like these it seems like a no brainer to start farming kelp of our shores, and a <a href="https://www.fisheries.noaa.gov/feature-story/first-farm-permitted-california-aquaculture-opportunity-area">large kelp farm was recently fully permitted off the coast of Ventura, CA.</a></p>
-<p>However, kelp rely on nutrient rich cold waters to grow rapidly, and the Pacific Coast of the US is warming due to climate change. <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jwas.12794">Researchers Kübler et al have looked into this and selected a few native kelp species that that believe will cope with the changing environment bettter than others.</a> They focused on experimenting on one species, Laminaria farlowii, which is not yet comercially exploited but has lots of potential. For the rest of this blog we will map potential areas for L. farlowii cultivation and which West Coast economic zones are mostly able to grow it.</p>
+<section id="why-should-we-grow-kelp" class="level2">
+<h2 class="anchored" data-anchor-id="why-should-we-grow-kelp">Why should we grow kelp?</h2>
+<p>What makes kelp such an attractive crop to grow is its ability to grow without any input of nutrients. Unlike land crops that require irrigation and some sort of fertilizer, kelp requires nothing. It pulls nutrients straight from the ocean, and photosynthesizes readily when temperatures are suitable [1]. Kelp can be used for many different things, including but not limited to:</p>
+<ul>
+<li>Fertilizer for land-based crops</li>
+<li>Petroleum-alternative products like bio-plastic</li>
+<li>Ingredients for food and skincare products [2]</li>
+</ul>
+<p>Some kelp species are more apt for farming, and two of the front runners are Sugar Kelp (<em>Saccharina latissima</em>) and Bull Kelp (<em>Nereocystis luetkeana</em>) [2]. These two species will be the focus of our analysis.</p>
 </section>
-<section id="how-this-analysis-was-accomplished" class="level2">
-<h2 class="anchored" data-anchor-id="how-this-analysis-was-accomplished">How this analysis was accomplished</h2>
-<p>Data used for this analysis include:</p>
+<section id="data-sources-used-in-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources-used-in-analysis">Data sources used in analysis</h2>
 <ul>
-<li>Sea surface temperature rasters for years 2008-2012
+<li>Exclusive Economic Zone [3]
 <ul>
-<li>NOAA’s 5km Daily Global Satellite Sea Surface Temperatur Anomaly v3.1.</li>
+<li>An Exclusive Economic Zone is the portion of ocean, roughly 230 miles from shore, that a nation holds special claim to. Within an EEZ a nation has special exploration and harvesting rights, which would pertain to things like aquaculture. EEZ’s were first adopted by the United Nations in 1982 [4].</li>
 </ul></li>
-<li>Bathymetry raster
+<li>Bathymetry [5]
 <ul>
-<li>General Bathymetric Chart of the Oceans (GEBCO)</li>
+<li>Raster data of depth/elevation in meters</li>
 </ul></li>
-<li>Exclusive Economic Zones of the west coast of US polygons
+<li>Sea Surface Temperature [6]
 <ul>
-<li>Marineregions.org</li>
+<li>Sea surface temperature, imported as 4 different files across the years 2008-2012 and then averaged. Recorded in degrees Celsius</li>
 </ul></li>
 </ul>
 <p><a href="https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view">All data can be downloaded here.</a></p>
-<p>The underlying code filters ocean area that satisfies four main conditions for kelp aquaculture: minimum depth for growing, maximum depth for growing, minimum sea surface temperature for growing, and maximum sea surface temperature for growin. Once suitable areas have been determined, Exclusive Economic Zones are ranked by most suitable growing area.</p>
-<p>The four conditions used for the analysis fo L. farlowii are:</p>
-<ol type="1">
-<li>Minimum sea surface temperature: 10 degrees Celsius</li>
-<li>Maximum sea surface temperature: 20 degrees Celsius</li>
-<li>Minimum sea depth: 7 meters</li>
-<li>Maximum sea depth: 50 meters</li>
-</ol>
 </section>
-<section id="mapping-potential-zones-for-kelp-aquaculture" class="level2">
-<h2 class="anchored" data-anchor-id="mapping-potential-zones-for-kelp-aquaculture">Mapping potential zones for kelp aquaculture</h2>
-<div class="cell" data-layout-align="center">
+<section id="reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
+<section id="why-a-function" class="level3">
+<h3 class="anchored" data-anchor-id="why-a-function">Why a function?</h3>
+<p>There are many different species of fish, kelp, or other ocean-dwelling creatures that could be aquacultured for people or the environment’s benefit. So long as a species’ limits to being cultivated are solely depth and sea surface temperature, this function could be used to assess potential areas of aquaculture over and over again.</p>
+</section>
+<section id="function-inputs" class="level3">
+<h3 class="anchored" data-anchor-id="function-inputs">Function inputs</h3>
+<p>The function will have five inputs:</p>
+<p><em>Tempmin </em> The minimum temperature at which a species can be cultivated in . * Tempmax * The maximum temperature at which a species can be cultivated in * depthmin * The minimum depth at which a species can be cultivated in * depthmax * The maximum depth at which a species can be cultivated in * Species * The name of a species. This input is used solely to create the title of the map produced</p>
+</section>
+</section>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<p>To build this function, we will need to take the following steps:</p>
+<ul>
+<li>Average the sea surface temperature data from 2008 - 2012 into a single raster</li>
+<li>Match all CRSs</li>
+<li>Create a mask of areas falling within suitable sea surface temperature range</li>
+<li>Create a mask of areas falling within suitable depth range</li>
+<li>Clip the two masks into the areas that they intersect each other</li>
+<li>Calculate the size of those area by exclusive economic zone</li>
+</ul>
+<section id="load-packages-data-and-clean" class="level3">
+<h3 class="anchored" data-anchor-id="load-packages-data-and-clean">Load packages, data, and clean</h3>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Reading layer `wc_regions_clean' from data source 
+  `/home/jacobsloan/sacobjloan.github.io/data/wc_regions' using driver `ESRI Shapefile'
+Simple feature collection with 5 features and 5 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: -129.1635 ymin: 30.542 xmax: -117.097 ymax: 49.00031
+Geodetic CRS:  WGS 84</code></pre>
+</div>
+</div>
+</section>
+<section id="build-the-function" class="level3">
+<h3 class="anchored" data-anchor-id="build-the-function">Build the function</h3>
+<p>Now that the data is ready to work with, we can build the function.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>can_we_grow_this_fish <span class="ot">&lt;-</span> <span class="cf">function</span>(tempmin, tempmax, depthmin, depthmax, <span class="at">species =</span> <span class="st">'species'</span>) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for temperature</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    temp <span class="ot">&lt;-</span> sstmean</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    temp[temp <span class="sc">&lt;</span> tempmin <span class="sc">|</span> temp <span class="sc">&gt;</span> tempmax] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    temp[<span class="fu">not.na</span>(temp)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for depth</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    depth <span class="ot">&lt;-</span> bathy_resample</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    depth[depth <span class="sc">&lt;</span> depthmax <span class="sc">|</span> depth <span class="sc">&gt;</span> depthmin] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    depth[<span class="fu">not.na</span>(depth)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Combine rasters</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    place <span class="ot">&lt;-</span> temp <span class="sc">*</span> depth</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find area of suitable area by EEZ</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    byeez <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    poly <span class="ot">&lt;-</span> <span class="fu">as.polygons</span>(<span class="fu">mask</span>(place,eez[x,])) <span class="sc">|&gt;</span> </span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_as_sf</span>()</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_area</span>(poly[<span class="dv">1</span>,])</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Farmable area by EEZ </span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    suitarea <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">c</span>(<span class="fu">byeez</span>(<span class="dv">1</span>), <span class="fu">byeez</span>(<span class="dv">2</span>), <span class="fu">byeez</span>(<span class="dv">3</span>), <span class="fu">byeez</span>(<span class="dv">4</span>), <span class="fu">byeez</span>(<span class="dv">5</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">as.numeric</span>(suitable_area<span class="sc">/</span> <span class="dv">1000000</span>))</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Map</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(suitarea) <span class="sc">+</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_polygons</span>(<span class="at">fill =</span><span class="st">'suitable_area'</span>,</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>            <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> <span class="st">'tableau.classic_blue'</span>),</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>            <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>,<span class="at">pos.v =</span> <span class="st">'top'</span>),</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>            <span class="at">title =</span> <span class="st">'Suitable Area km2'</span>)) <span class="sc">+</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_basemap</span>(<span class="st">'OpenStreetMap.DE'</span>) <span class="sc">+</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_title</span>(<span class="fu">paste</span>(species,<span class="st">'Aquaculture Area </span><span class="sc">\n</span><span class="st"> by West Coast EEZ'</span>)) <span class="sc">+</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>, <span class="at">pos.v =</span> <span class="st">'top'</span>,<span class="at">align.v =</span> <span class="st">'bottom'</span>)) <span class="sc">+</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="at">cell.h =</span> <span class="st">'left'</span>, <span class="at">pos.v =</span> <span class="st">'top'</span>,<span class="at">align.v =</span> <span class="st">'bottom'</span>))</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="check-bull-kelp-and-sugar-kelp-aquaculture-opportunities-on-the-west-coast" class="level3">
+<h3 class="anchored" data-anchor-id="check-bull-kelp-and-sugar-kelp-aquaculture-opportunities-on-the-west-coast">Check Bull Kelp and Sugar Kelp aquaculture opportunities on the West Coast</h3>
+<p>For Bull Kelp, the optimal growing condtions are [7]:</p>
+<ul>
+<li>Depth between 3-10</li>
+<li>Temperature between 4-15</li>
+</ul>
+<p>For Sugar Kelp, the optimal growing conditions are [8]:</p>
+<ul>
+<li>Depth between 2-10</li>
+<li>Temperature between 4-13</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapping Bull Kelp</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">can_we_grow_this_fish</span>(<span class="dv">4</span>,<span class="dv">15</span>,<span class="sc">-</span><span class="dv">3</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Bull Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
+<div>
 <figure class="figure">
-<p><img src="index_files/figure-html/Fig1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="384"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell" data-layout-align="center">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mapping Sugar Kelp</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">can_we_grow_this_fish</span>(<span class="dv">4</span>,<span class="dv">13</span>,<span class="sc">-</span><span class="dv">2</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Sugar Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
+<div>
 <figure class="figure">
-<p><img src="index_files/figure-html/Fig2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="384"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="where-can-kelp-go-from-here" class="level2">
-<h2 class="anchored" data-anchor-id="where-can-kelp-go-from-here">Where can kelp go from here?</h2>
-<p>Based on this analysis, it seems that there is the most potential for L. farlowii aquaculture off the coast of Washington and Southern California. This is based off of current conditions of sea surface temperature, but that will likely change greatly in the coming decades due to climate change. Opportunities in colder waters, such as Central California and Northern California, will likely become much more friendly for kelp growth.</p>
-<p>This analysis is quite limitted, in that it only accounts for two variables related to kelp growth potential. A more in-depth analysis could also cross reference by local industry-readiness, upwelling activity, kelp predator presence, etc. It would also be interesting to look at areas that have been denuded of kelp forest for potential aquaculture, and those areas could be used not only for aquaculture but also kelp forest restoration at the same time.</p>
+<section id="create-table-with-aquaculture-area-by-species" class="level3">
+<h3 class="anchored" data-anchor-id="create-table-with-aquaculture-area-by-species">Create table with aquaculture area by species</h3>
+<p>Now we can create a similar but different function to display the potential aquaculture area by exclusive economic zone using the gt package.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>table_aquaculture <span class="ot">&lt;-</span> <span class="cf">function</span>(tempmin, tempmax, depthmin, depthmax, <span class="at">species =</span> <span class="st">'species'</span>) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for temperature</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    temp <span class="ot">&lt;-</span> sstmean</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    temp[temp <span class="sc">&lt;</span> tempmin <span class="sc">|</span> temp <span class="sc">&gt;</span> tempmax] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    temp[<span class="fu">not.na</span>(temp)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Subset map for depth</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    depth <span class="ot">&lt;-</span> bathy_resample</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    depth[depth <span class="sc">&lt;</span> depthmax <span class="sc">|</span> depth <span class="sc">&gt;</span> depthmin] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    depth[<span class="fu">not.na</span>(depth)] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Combine rasters</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    place <span class="ot">&lt;-</span> temp <span class="sc">*</span> depth</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find area of suitable area by EEZ</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    byeez <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    poly <span class="ot">&lt;-</span> <span class="fu">as.polygons</span>(<span class="fu">mask</span>(place,eez[x,])) <span class="sc">|&gt;</span> </span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="fu">st_as_sf</span>()</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_area</span>(poly[<span class="dv">1</span>,])</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Farmable area by EEZ </span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    suitarea <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">c</span>(<span class="fu">byeez</span>(<span class="dv">1</span>), <span class="fu">byeez</span>(<span class="dv">2</span>), <span class="fu">byeez</span>(<span class="dv">3</span>), <span class="fu">byeez</span>(<span class="dv">4</span>), <span class="fu">byeez</span>(<span class="dv">5</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">suitable_area =</span> <span class="fu">as.numeric</span>(suitable_area<span class="sc">/</span> <span class="dv">1000000</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(rgn, suitable_area) <span class="sc">|&gt;</span> </span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">EEZ =</span> rgn, <span class="st">'area in km2'</span> <span class="ot">=</span> suitable_area)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="fu">gt</span>(suitarea) <span class="sc">|&gt;</span>  <span class="co"># Using the gt package to create a nice table</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="fu">paste</span>(species,<span class="st">' suitable area by EEZ'</span>)) </span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Now we can look at Bull Kelp</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table_aquaculture</span>(<span class="dv">4</span>,<span class="dv">15</span>,<span class="sc">-</span><span class="dv">3</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Bull Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="rmsryajwqd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rmsryajwqd table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#rmsryajwqd thead, #rmsryajwqd tbody, #rmsryajwqd tfoot, #rmsryajwqd tr, #rmsryajwqd td, #rmsryajwqd th {
+  border-style: none;
+}
+
+#rmsryajwqd p {
+  margin: 0;
+  padding: 0;
+}
+
+#rmsryajwqd .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#rmsryajwqd .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#rmsryajwqd .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#rmsryajwqd .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#rmsryajwqd .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#rmsryajwqd .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#rmsryajwqd .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#rmsryajwqd .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#rmsryajwqd .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#rmsryajwqd .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#rmsryajwqd .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#rmsryajwqd .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#rmsryajwqd .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#rmsryajwqd .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#rmsryajwqd .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rmsryajwqd .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#rmsryajwqd .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#rmsryajwqd .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#rmsryajwqd .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rmsryajwqd .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#rmsryajwqd .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rmsryajwqd .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#rmsryajwqd .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rmsryajwqd .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#rmsryajwqd .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#rmsryajwqd .gt_left {
+  text-align: left;
+}
+
+#rmsryajwqd .gt_center {
+  text-align: center;
+}
+
+#rmsryajwqd .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#rmsryajwqd .gt_font_normal {
+  font-weight: normal;
+}
+
+#rmsryajwqd .gt_font_bold {
+  font-weight: bold;
+}
+
+#rmsryajwqd .gt_font_italic {
+  font-style: italic;
+}
+
+#rmsryajwqd .gt_super {
+  font-size: 65%;
+}
+
+#rmsryajwqd .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#rmsryajwqd .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#rmsryajwqd .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#rmsryajwqd .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#rmsryajwqd .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#rmsryajwqd .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#rmsryajwqd .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#rmsryajwqd .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#rmsryajwqd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="2" class="gt_heading gt_title gt_font_normal gt_bottom_border">Bull Kelp suitable area by EEZ</td>
+</tr>
+<tr class="gt_col_headings even">
+<th id="EEZ" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">EEZ</th>
+<th id="area-in-km2" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">area in km2</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ">Oregon</td>
+<td class="gt_row gt_right" headers="area in km2">334.01489</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="EEZ">Northern California</td>
+<td class="gt_row gt_right" headers="area in km2">211.11914</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ">Central California</td>
+<td class="gt_row gt_right" headers="area in km2">714.25281</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="EEZ">Southern California</td>
+<td class="gt_row gt_right" headers="area in km2">53.09703</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ">Washington</td>
+<td class="gt_row gt_right" headers="area in km2">874.11703</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>And now Sugar Kelp</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table_aquaculture</span>(<span class="dv">4</span>,<span class="dv">13</span>,<span class="sc">-</span><span class="dv">2</span>,<span class="sc">-</span><span class="dv">10</span>, <span class="st">'Sugar Kelp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="qibtimfhyz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qibtimfhyz table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#qibtimfhyz thead, #qibtimfhyz tbody, #qibtimfhyz tfoot, #qibtimfhyz tr, #qibtimfhyz td, #qibtimfhyz th {
+  border-style: none;
+}
+
+#qibtimfhyz p {
+  margin: 0;
+  padding: 0;
+}
+
+#qibtimfhyz .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#qibtimfhyz .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#qibtimfhyz .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#qibtimfhyz .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#qibtimfhyz .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#qibtimfhyz .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#qibtimfhyz .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#qibtimfhyz .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#qibtimfhyz .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#qibtimfhyz .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#qibtimfhyz .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#qibtimfhyz .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#qibtimfhyz .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#qibtimfhyz .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#qibtimfhyz .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qibtimfhyz .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#qibtimfhyz .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#qibtimfhyz .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#qibtimfhyz .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qibtimfhyz .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#qibtimfhyz .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qibtimfhyz .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#qibtimfhyz .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qibtimfhyz .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qibtimfhyz .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qibtimfhyz .gt_left {
+  text-align: left;
+}
+
+#qibtimfhyz .gt_center {
+  text-align: center;
+}
+
+#qibtimfhyz .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#qibtimfhyz .gt_font_normal {
+  font-weight: normal;
+}
+
+#qibtimfhyz .gt_font_bold {
+  font-weight: bold;
+}
+
+#qibtimfhyz .gt_font_italic {
+  font-style: italic;
+}
+
+#qibtimfhyz .gt_super {
+  font-size: 65%;
+}
+
+#qibtimfhyz .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#qibtimfhyz .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#qibtimfhyz .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#qibtimfhyz .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#qibtimfhyz .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#qibtimfhyz .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#qibtimfhyz .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#qibtimfhyz .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#qibtimfhyz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="2" class="gt_heading gt_title gt_font_normal gt_bottom_border">Sugar Kelp suitable area by EEZ</td>
+</tr>
+<tr class="gt_col_headings even">
+<th id="EEZ" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">EEZ</th>
+<th id="area-in-km2" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">area in km2</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ">Oregon</td>
+<td class="gt_row gt_right" headers="area in km2">364.63531</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="EEZ">Northern California</td>
+<td class="gt_row gt_right" headers="area in km2">227.37252</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ">Central California</td>
+<td class="gt_row gt_right" headers="area in km2">561.75670</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="EEZ">Southern California</td>
+<td class="gt_row gt_right" headers="area in km2">17.59287</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ">Washington</td>
+<td class="gt_row gt_right" headers="area in km2">990.06786</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="results-discussion-next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="results-discussion-next-steps">Results, discussion, next steps</h2>
+<p>Based off the tables and maps, there is lots of room for the kelp aquaculture to grow on the West Coast, primarily in Central California and Washington. It seems that both kelps are mostly equally suited to be grown, but one large consideration is that Bull Kelp is native to the West Coast and sugar kelp is not. Bull Kelp could be farmed and not threaten disturbing the ecosystem greatly due to invasiveness. Although this excercise is fun and somewhat useful, there are many other considerations when it comes to how well suited an area is for growing kelp. Such things include existing aquaculture infrastructure, sea floor type, presence of kelp predators like urchins, local upwelling activity, turbidity, etc. It would be interesting to add more variables to this analysis and see how that changes the results!</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>NOAA Coral Reef Watch. 2018, updated daily. NOAA Coral Reef Watch Version 3.1 Daily Global 5km Satellite Coral Bleaching Degree Heating Week Product, Jun.&nbsp;3, 2013-Jun.&nbsp;2, 2014. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed 2020-09-01 at ftp://ftp.star.nesdis.noaa.gov/pub/sod/mecb/crw/data/5km/v3.1/nc/v1.0/daily/dhw/.</p>
-<p>Palomares, M.L.D. and D. Pauly. Editors. 2026. SeaLifeBase. World Wide Web electronic publication. www.sealifebase.org, version (06/2026).</p>
-<p>GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa</p>
-<p>Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. Available online at https://www.marineregions.org/.https://doi.org/10.14284/699</p>
+<p>[1] Fisheries, N. (n.d.). Sugar Kelp: Aquaculture | NOAA Fisheries. https://www.fisheries.noaa.gov/species/sugar-kelp/aquaculture</p>
+<p>[2] What is kelp farming? how it works &amp; why it matters — GreenWave. (n.d.). GreenWave. https://www.greenwave.org/what-is-kelp-farming</p>
+<p>[3] Flanders Marine Institute (2024). The intersect of the Exclusive Economic Zones and IHO sea areas, version 5. Available online at https://www.marineregions.org/.https://doi.org/10.14284/699</p>
+<p>[4] NOAA Ocean Exploration. (2023, January 6). What is the “EEZ”? - NOAA Ocean Exploration. https://oceanexplorer.noaa.gov/ocean-fact/useez/</p>
+<p>[5] GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa</p>
+<p>[6] NOAA Coral Reef Watch. 2019, updated daily. NOAA Coral Reef Watch Version 3.1 Daily 5km Satellite Regional Virtual Station Time Series Data for Southeast Florida, Mar.&nbsp;12, 2013-Mar.&nbsp;11, 2014. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed 2020-02-05 at https://coralreefwatch.noaa.gov/product/vs/data.php.</p>
+<p>[7] Creative, E. (n.d.). Farming bull kelp: lessons learned and future considerations. Alaska Fisheries Development Foundation. https://afdf.org/research-library/farming-bull-kelp-lessons-learned-and-future-considerations</p>
+<p>[8] Ocean Farming Hub. (2022, April 17). Site evaluation: temperature | Getting started: courses | Ocean Farming Hub. https://hub.greenwave.org/lms/lesson-section/temperature/</p>
 
 
 </section>
