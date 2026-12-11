@@ -7,7 +7,7 @@ author:
       affiliation: MEDS @ UCSB
       affiliation-url: ucsb-meds.github.io/
 date: 11-29-2026
-categories: [QUarto, R, MEDS]
+categories: [Quarto, R, MEDS]
 citation:
     url: sacobjloan.github.io
 image: kelp.jpg

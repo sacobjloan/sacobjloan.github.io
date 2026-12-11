@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Jacob Sloan">
-<meta name="dcterms.date" content="2026-11-29">
-<meta name="description" content="Using remotely sensed data to create maps of the two fires.">
+<meta name="dcterms.date" content="2026-12-10">
+<meta name="description" content="Using remotely sensed data to better understand the Palisades and Eaton fires.">
 
 <title>Visualizing the 2025 Palisades and Eaton fires – Jacob Sloan</title>
 <style>
@@ -110,10 +110,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
-
-
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-
 
 
 </head>
@@ -165,11 +162,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <h1 class="title">Visualizing the 2025 Palisades and Eaton fires</h1>
                   <div>
         <div class="description">
-          Using remotely sensed data to create maps of the two fires.
+          Using remotely sensed data to better understand the Palisades and Eaton fires.
         </div>
       </div>
                           <div class="quarto-categories">
-                <div class="quarto-category">QUarto</div>
+                <div class="quarto-category">Quarto</div>
                 <div class="quarto-category">R</div>
                 <div class="quarto-category">MEDS</div>
               </div>
@@ -198,7 +195,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">November 29, 2026</p>
+        <p class="date">December 10, 2026</p>
       </div>
     </div>
     
@@ -216,12 +213,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
+  <li><a href="#context" id="toc-context" class="nav-link" data-scroll-target="#context">Context</a></li>
+  <li><a href="#relevence-of-analysis" id="toc-relevence-of-analysis" class="nav-link" data-scroll-target="#relevence-of-analysis">Relevence of Analysis</a></li>
   <li><a href="#data-description" id="toc-data-description" class="nav-link" data-scroll-target="#data-description">Data Description</a></li>
+  <li><a href="#highlights" id="toc-highlights" class="nav-link" data-scroll-target="#highlights">Highlights</a></li>
   </ul></li>
-  <li><a href="#getting-everything-ready" id="toc-getting-everything-ready" class="nav-link" data-scroll-target="#getting-everything-ready">Getting everything ready</a></li>
-  <li><a href="#eaton-and-palisades-fires-false-color-imagery" id="toc-eaton-and-palisades-fires-false-color-imagery" class="nav-link" data-scroll-target="#eaton-and-palisades-fires-false-color-imagery">Eaton and Palisades fires false color imagery</a></li>
-  <li><a href="#land-use-types-near-the-eaton-fire" id="toc-land-use-types-near-the-eaton-fire" class="nav-link" data-scroll-target="#land-use-types-near-the-eaton-fire">Land use types near the Eaton fire</a></li>
+  <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis">Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#loading-packages-and-data" id="toc-loading-packages-and-data" class="nav-link" data-scroll-target="#loading-packages-and-data">Loading Packages and Data</a></li>
+  <li><a href="#eaton-and-palisades-fires-false-color-imagery" id="toc-eaton-and-palisades-fires-false-color-imagery" class="nav-link" data-scroll-target="#eaton-and-palisades-fires-false-color-imagery">Eaton and Palisades fires false color imagery</a>
+  <ul class="collapse">
+  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation">Data Preparation</a></li>
+  <li><a href="#burn-scare-visualizations" id="toc-burn-scare-visualizations" class="nav-link" data-scroll-target="#burn-scare-visualizations">Burn Scare visualizations</a></li>
+  </ul></li>
+  <li><a href="#land-use-types-in-the-eaton-fire-perimeter" id="toc-land-use-types-in-the-eaton-fire-perimeter" class="nav-link" data-scroll-target="#land-use-types-in-the-eaton-fire-perimeter">Land use types in the Eaton fire perimeter</a>
+  <ul class="collapse">
+  <li><a href="#data-preparation-1" id="toc-data-preparation-1" class="nav-link" data-scroll-target="#data-preparation-1">Data preparation</a></li>
+  <li><a href="#visualize-land-uses-within-eaton-fire-perimeter" id="toc-visualize-land-uses-within-eaton-fire-perimeter" class="nav-link" data-scroll-target="#visualize-land-uses-within-eaton-fire-perimeter">Visualize land uses within Eaton fire perimeter</a></li>
+  <li><a href="#calculate-proportion-of-each-land-use-within-eaton-fire-perimter" id="toc-calculate-proportion-of-each-land-use-within-eaton-fire-perimter" class="nav-link" data-scroll-target="#calculate-proportion-of-each-land-use-within-eaton-fire-perimter">Calculate proportion of each land use within Eaton fire perimter</a></li>
+  </ul></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -232,148 +244,185 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>The Eaton and Palisades fires changed the greater Los Angeles in many ways. In this analysis, using Python, we’ll look at the burn scar from both fires using false color imagery and analyze the type of land use that bordered the fire to gain some context about the two fires.</p>
-<section id="data-description" class="level3">
-<h3 class="anchored" data-anchor-id="data-description">Data Description</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="image.jpg" title="Street in Pacific Palisades during fire in 2025" class="img-fluid figure-img"></p>
+<figcaption>Palisades Fire</figcaption>
+</figure>
+</div>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<section id="context" class="level2">
+<h2 class="anchored" data-anchor-id="context">Context</h2>
+<p>The Eaton (1/7/2025 - 1/31/2025) and Palisades (1/7/2025 - 1/31/2025) fires were some of the most destructive and deadly fires in California’s history. The Palisades fire ranked as the third deadliest and tenth most destructive, and the Eaton fire ranked fifth deadliest and second most destructive [1][2]. Contributing factors to these fires’ scales were: presence of dense, fire prone chaparral plant communities, strong Santa Ana winds, drought, and proximity of densely populated areas to shrubland [3]. The affected communities were mainly Altadena for the Eaton fire, and Pacific Palisades, Topanga, and Malibu for the Palisades fire. In total, the two fires destroyed 15,837 structures and claimed the lives of 31 people [1][2].</p>
+</section>
+<section id="relevence-of-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="relevence-of-analysis">Relevence of Analysis</h2>
+<ul>
+<li>While many effects of wildfires are easy to assess with the naked eye, some are not. Documenting burn scares from satellite imagery can be a little tricky, as the scar is not very distinguishable from the area surrounding it. In this analysis, we’ll use false-color imagery to better display the affected areas of each fire.</li>
+<li>Also, we’ll use land use data to analyze what types of land burned in the Eaton fire. Although this analysis is limited, it can give us insight into what type of land burned most and just how much of the Eaton fire was built environment.</li>
+</ul>
+</section>
+<section id="data-description" class="level2">
+<h2 class="anchored" data-anchor-id="data-description">Data Description</h2>
 <p>In order to perform this analysis we need a variety of data types, including:</p>
 <ul>
-<li>A categorical raster describing land use
-<ul>
-<li>Sourced from Microsoft Planetary Computer data catalog</li>
-</ul></li>
-<li>Perimeter polygons for Eaton and Palisades 2025 fires
-<ul>
-<li>Sourced from LA Counties ESRI website</li>
-</ul></li>
-<li>California state boundary
-<ul>
-<li>Sourced from US Census Bureau’s 2016 TIGER/Line shapefiles</li>
-</ul></li>
-<li>Remotely sensed imagery with bands Red, Green, Blue, Near Infrared, Short-wave infrared
-<ul>
-<li>Sourced from publically available landsat8 data, taken on 2025-02-23</li>
-</ul></li>
+<li>A categorical raster describing land use in the US south-west [4]</li>
+<li>Perimeter polygons for Eaton and Palisades 2025 fires [5]</li>
+<li>California state boundary [6]</li>
+<li>Landsat 8 imagery of the Los Angeles area with Red, Green, Blue, Near Infrared, and Short-wave Infrared bands. Taken on 2025-02-23 [7]</li>
 </ul>
 <p><a href="https://drive.google.com/drive/folders/1KHk0H-kFqrbLDuc7bQhMWVCpUxTvmZbh?usp=sharing">All data can be accessed at this link.</a></p>
+<p><a href="https://github.com/sacobjloan/eds220-blog">More information can be found in the analysis’ github repository</a></p>
+</section>
+<section id="highlights" class="level2">
+<h2 class="anchored" data-anchor-id="highlights">Highlights</h2>
+<ul>
+<li>False color imagery can better show burn scars than true color imagery</li>
+<li>Nearly a quarter of the Eaton Fire area was built structures</li>
+<li>[[‘red’,‘green’,‘blue’]].to_dataarray().plot.imshow() allows you to create images with whatever bands of your choosing, allows for false color image creation</li>
+</ul>
 </section>
 </section>
-<section id="getting-everything-ready" class="level2">
-<h2 class="anchored" data-anchor-id="getting-everything-ready">Getting everything ready</h2>
-<div id="ddec90a2" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load packages</span></span>
+<section id="data-analysis" class="level1">
+<h1>Data Analysis</h1>
+<section id="loading-packages-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="loading-packages-and-data">Loading Packages and Data</h2>
+<div id="cell-5" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.patches <span class="im">as</span> mpatches</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> rioxarray <span class="im">as</span> rioxr</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely <span class="im">import</span> box</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> xarray <span class="im">as</span> xr</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pystac_client</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> planetary_computer</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.patches <span class="im">as</span> mpatches</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> rioxarray <span class="im">as</span> rioxr</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely <span class="im">import</span> box</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> xarray <span class="im">as</span> xr</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pystac_client</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> planetary_computer</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
-<p>Now lets load in all the data.</p>
-<div id="365971b8" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load in the data</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>eaton_perimeter <span class="op">=</span> gpd.read_file(<span class="st">'C:/Users/sacob/OneDrive/Desktop/MEDS/jacob website/data/Eaton_Perimeter_20250121'</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>palisades_perimeter <span class="op">=</span> gpd.read_file(<span class="st">'C:/Users/sacob/OneDrive/Desktop/MEDS/jacob website/data/Palisades_Perimieter_20250121'</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>perimeters <span class="op">=</span> pd.concat([eaton_perimeter,palisades_perimeter])</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> xr.open_dataset(<span class="st">'C:/Users/sacob/OneDrive/Desktop/MEDS/jacob website/data/landsat8-2025-02-23-palisades-eaton.nc'</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>ca <span class="op">=</span> gpd.read_file(<span class="st">'C:/Users/sacob/OneDrive/Desktop/MEDS/jacob website/data/ca_state_boundary'</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> pd.read_csv(<span class="st">'C:/Users/sacob/OneDrive/Desktop/MEDS/jacob website/data/land-cover-stats-data/io-lulc-9-class-labels.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-6" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>eaton_perimeter <span class="op">=</span> gpd.read_file(os.path.join(<span class="st">'data'</span>,<span class="st">'Eaton_Perimeter_20250121'</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>palisades_perimeter <span class="op">=</span> gpd.read_file(os.path.join(<span class="st">'data'</span>,<span class="st">'Palisades_Perimieter_20250121'</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>perimeters <span class="op">=</span> pd.concat([eaton_perimeter,palisades_perimeter])</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> xr.open_dataset(os.path.join(<span class="st">'data'</span>,<span class="st">'landsat8-2025-02-23-palisades-eaton.nc'</span>))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>ca <span class="op">=</span> gpd.read_file(os.path.join(<span class="st">'data'</span>,<span class="st">'ca_state_boundary'</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> pd.read_csv(os.path.join(<span class="st">'data'</span>,<span class="st">'land-cover-stats-data'</span>,<span class="st">'io-lulc-9-class-labels.csv'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
 <section id="eaton-and-palisades-fires-false-color-imagery" class="level2">
 <h2 class="anchored" data-anchor-id="eaton-and-palisades-fires-false-color-imagery">Eaton and Palisades fires false color imagery</h2>
-<p>First we need to get our CRSs to align:</p>
-<div id="6a9d0250" class="cell" data-execution_count="3">
+<section id="data-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="data-preparation">Data Preparation</h3>
+<div id="cell-9" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>landsat_geo <span class="op">=</span> landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>landsat_geo.rio.crs <span class="op">==</span> perimeters.crs</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(landsat_geo.rio.crs <span class="op">==</span> perimeters.crs)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>perimeters <span class="op">=</span> perimeters.to_crs(crs <span class="op">=</span> landsat_geo.rio.crs) </span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>perimeters.crs <span class="op">==</span> landsat_geo.rio.crs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="3">
-<pre><code>True</code></pre>
-</div>
-</div>
-<p>Now that the perimeter polygons and satelite imagery CRSs match, we can create some maps. First, we’ll look at a true color image of the burn scars.</p>
-<div id="d357b831" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">'off'</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ax.axis('off')</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>landsat_geo[[<span class="st">'red'</span>,<span class="st">'green'</span>,<span class="st">'blue'</span>]].to_dataarray().plot.imshow(</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    robust <span class="op">=</span> <span class="va">True</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> ax,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    add_labels <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>perimeters.boundary.plot(ax <span class="op">=</span> ax, color <span class="op">=</span> <span class="st">'red'</span>)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'True Color Sensing of Eaton/Palisades Fires'</span>)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n,name <span class="kw">in</span> <span class="bu">zip</span>(<span class="bu">range</span>(<span class="dv">0</span>,<span class="dv">2</span>),perimeters[<span class="st">'FIRE_NAME'</span>]):</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    ax.text(perimeters.centroid.iloc[n].x ,perimeters.centroid.iloc[n].y <span class="op">+</span> <span class="dv">7500</span>, name, fontsize <span class="op">=</span> <span class="dv">9</span>, color <span class="op">=</span> <span class="st">'black'</span>, ha <span class="op">=</span> <span class="st">'center'</span>, backgroundcolor <span class="op">=</span> <span class="st">'lightgreen'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-5-output-1.png" width="540" height="309" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The burn scar is not very apparent using true color imagery, so we’ll use false color imagery to better depict what areas were affected by the fire.</p>
-<div id="07716836" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">'off'</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ax.axis('off')</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>landsat_geo[[<span class="st">'swir22'</span>,<span class="st">'nir08'</span>,<span class="st">'red'</span>]].to_dataarray().plot.imshow(</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    robust <span class="op">=</span> <span class="va">True</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> ax,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    add_labels <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>plt.colorbar(landsat_geo[[<span class="st">'swir22'</span>,<span class="st">'nir08'</span>,<span class="st">'red'</span>]].to_dataarray().plot.imshow(robust <span class="op">=</span> <span class="va">True</span>), ax <span class="op">=</span> ax)</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>perimeters.boundary.plot(ax <span class="op">=</span> ax, color <span class="op">=</span> <span class="st">'red'</span>)</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'False Color Sensing of Eaton/Palisades Fires'</span>)</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n,name <span class="kw">in</span> <span class="bu">zip</span>(<span class="bu">range</span>(<span class="dv">0</span>,<span class="dv">2</span>),perimeters[<span class="st">'FIRE_NAME'</span>]):</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    ax.text(perimeters.centroid.iloc[n].x ,perimeters.centroid.iloc[n].y <span class="op">+</span> <span class="dv">7500</span>, name, fontsize <span class="op">=</span> <span class="dv">9</span>, color <span class="op">=</span> <span class="st">'black'</span>, ha <span class="op">=</span> <span class="st">'center'</span>, backgroundcolor <span class="op">=</span> <span class="st">'lightgreen'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-6-output-1.png" width="511" height="402" class="figure-img"></p>
-</figure>
-</div>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(perimeters.crs <span class="op">==</span> landsat_geo.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>True
+True</code></pre>
 </div>
 </div>
 </section>
-<section id="land-use-types-near-the-eaton-fire" class="level2">
-<h2 class="anchored" data-anchor-id="land-use-types-near-the-eaton-fire">Land use types near the Eaton fire</h2>
+<section id="burn-scare-visualizations" class="level3">
+<h3 class="anchored" data-anchor-id="burn-scare-visualizations">Burn Scare visualizations</h3>
+<p>Now that the perimeter polygons and satellite imagery CRSs match, we can create some maps. First, we’ll look at a true color image of the burn scars.</p>
+<div id="cell-11" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">'off'</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>landsat_geo[[<span class="st">'red'</span>,<span class="st">'green'</span>,<span class="st">'blue'</span>]].to_dataarray().plot.imshow( <span class="co"># Adding the red, green, and blue bands in RGB order creates a true color image</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    robust <span class="op">=</span> <span class="va">True</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> ax,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    add_labels <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>perimeters.boundary.plot(ax <span class="op">=</span> ax, color <span class="op">=</span> <span class="st">'red'</span>) <span class="co"># Plotting boundaries of fires</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'True Color Sensing of Eaton/Palisades Fires'</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n,name <span class="kw">in</span> <span class="bu">zip</span>(<span class="bu">range</span>(<span class="dv">0</span>,<span class="dv">2</span>),perimeters[<span class="st">'FIRE_NAME'</span>]): <span class="co"># For loop to add the title of each fire to it's respective location</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    ax.text(perimeters.centroid.iloc[n].x ,perimeters.centroid.iloc[n].y <span class="op">+</span> <span class="dv">7500</span>, name, fontsize <span class="op">=</span> <span class="dv">9</span>, color <span class="op">=</span> <span class="st">'black'</span>, ha <span class="op">=</span> <span class="st">'center'</span>, backgroundcolor <span class="op">=</span> <span class="st">'lightgreen'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The burn scar is not very apparent using true color imagery, so we’ll use false color imagery to better depict what areas were affected by the fire. False color imagery assigns infrared bands, in this case shortwave infrared and near-infrared, to visible colors to create an image that more vividly displays the distribution of vegetation and bare ground (burn scars). Using false color imagery is useful in monitoring ground cover that is not as obvious to the naked eye.</p>
+<div id="cell-13" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">'off'</span>) <span class="co"># Turn off unhelpful axis</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>landsat_geo[[<span class="st">'swir22'</span>,<span class="st">'nir08'</span>,<span class="st">'red'</span>]].to_dataarray().plot.imshow( <span class="co"># Assign shortwave infrared to red, near-infrared to green, and red to blue</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    robust <span class="op">=</span> <span class="va">True</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> ax,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    add_labels <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>perimeters.boundary.plot(ax <span class="op">=</span> ax, color <span class="op">=</span> <span class="st">'red'</span>) <span class="co"># Plot fire boundaries</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'False Color Image of Eaton/Palisades Fires'</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n,name <span class="kw">in</span> <span class="bu">zip</span>(<span class="bu">range</span>(<span class="dv">0</span>,<span class="dv">2</span>),perimeters[<span class="st">'FIRE_NAME'</span>]): <span class="co"># Add fire name to each perimeter</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    ax.text(perimeters.centroid.iloc[n].x ,perimeters.centroid.iloc[n].y <span class="op">+</span> <span class="dv">7500</span>, name, fontsize <span class="op">=</span> <span class="dv">9</span>, color <span class="op">=</span> <span class="st">'black'</span>, ha <span class="op">=</span> <span class="st">'center'</span>, backgroundcolor <span class="op">=</span> <span class="st">'lightgreen'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>With the false color image, we can more clearly see the affected areas within the Eaton and Palisades fire perimeters. The burn scar shows up as a deep brownish red, in high contrast to the rest of the imaged land that is mostly vibrant green or greenish-brown.</p>
+</section>
+</section>
+<section id="land-use-types-in-the-eaton-fire-perimeter" class="level2">
+<h2 class="anchored" data-anchor-id="land-use-types-in-the-eaton-fire-perimeter">Land use types in the Eaton fire perimeter</h2>
 <p>A lot of discourse following a large wildfire centers around forest management, and how to make our forests less prone to large fires. By looking at land use affected by or surrounding large fires, we can better understand how important that is and if we should aim our fire mitigation efforts at forests or other types of land. Next we will map the different land uses within the Eaton fire perimeter.</p>
+<p>This code is adapted from an EDS 220 lecture by Dr.&nbsp;Carmen Galaz García [4].</p>
 <p>First we will create a bounding box for the Eaton fire to later clip our raster data.</p>
-<div id="12f1cb18" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>eaton_bbox <span class="op">=</span> <span class="bu">list</span>(eaton_perimeter.to_crs(<span class="st">'epsg:4326'</span>)</span>
+<section id="data-preparation-1" class="level3">
+<h3 class="anchored" data-anchor-id="data-preparation-1">Data preparation</h3>
+<div id="cell-17" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>eaton_bbox <span class="op">=</span> <span class="bu">list</span>(eaton_perimeter.to_crs(<span class="st">'epsg:4326'</span>) <span class="co"># Change CRS to epsg:4326, then store the bounding box points for later clipping</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>                       .total_bounds</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>                       )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Next, we will access the Microsoft Planetary Computer data catalog to retrieve land use data.</p>
-<div id="67b6613a" class="cell" data-execution_count="7">
+<div id="cell-19" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Open MPC data catalog</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>catalog <span class="op">=</span> pystac_client.Client.<span class="bu">open</span>(</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://planetarycomputer.microsoft.com/api/stac/v1"</span>,</span>
@@ -390,8 +439,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Returned </span><span class="sc">{</span><span class="bu">len</span>(items)<span class="sc">}</span><span class="ss"> Items"</span>)</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>items</span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> items:</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> items: <span class="co"># Loop through the two items pulled from the catalog, printing the items id, start time and end time </span></span>
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(item.<span class="bu">id</span>, item.properties[<span class="st">'start_datetime'</span>], item.properties[<span class="st">'end_datetime'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Returned 2 Items
 11S-2023 2023-01-01T00:00:00.000000Z 2024-01-01T00:00:00.000000Z
@@ -399,53 +449,70 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>This query gives us two different items; one with data for the year 2022 and data for the year 2023. We will use the data from 2023.</p>
-<div id="b1833a6b" class="cell" data-execution_count="8">
+<div id="cell-21" class="cell" data-execution_count="12">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select the 2023 map (the first item) and check it is the right one</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>item <span class="op">=</span> items[<span class="dv">0</span>]</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> item.properties[<span class="st">'start_datetime'</span>].startswith(<span class="st">'2023'</span>)</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(item.<span class="bu">id</span>)</span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Display pre-rendered image</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>Image(url<span class="op">=</span>item.assets[<span class="st">'rendered_preview'</span>].href, width<span class="op">=</span><span class="dv">600</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>Image(url<span class="op">=</span>item.assets[<span class="st">'rendered_preview'</span>].href, width<span class="op">=</span><span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>11S-2023</code></pre>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="8">
-<img src="https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=io-lulc-annual-v02&amp;item=11S-2023&amp;assets=data&amp;colormap_name=io-lulc-9-class" width="600">
+<div class="cell-output cell-output-display" data-execution_count="12">
+<img src="https://planetarycomputer.microsoft.com/api/data/v1/item/preview.png?collection=io-lulc-annual-v02&amp;item=11S-2023&amp;assets=data&amp;colormap_name=io-lulc-9-class" width="200">
 </div>
 </div>
-<p>Above is all the land use data within the file. As you can see, it’s a much larger area than that of the LA region, so we will need to crop it. But first, we will clean up the extra dimension of the data (the uselss band dimension.)</p>
-<div id="6b074bc3" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> rioxr.open_rasterio(item.assets[<span class="st">'data'</span>].href)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> lulc.squeeze(<span class="st">'band'</span>, drop<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Above is all the land use data within the file. As you can see, it’s a much larger area than that of the LA region, so we will need to crop it. But first, we will clean up the extra dimension of the data (the useless band dimension.)</p>
+<div id="cell-23" class="cell" data-execution_count="13">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> rioxr.open_rasterio(item.assets[<span class="st">'data'</span>].href) <span class="co"># Access data stored in catalog item</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> lulc.squeeze(<span class="st">'band'</span>, drop<span class="op">=</span><span class="va">True</span>) <span class="co"># Drop unused dimension 'band'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Now we can crop the land use data to the Eaton fire perimeter.</p>
-<div id="54948d2a" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>eaton_match <span class="op">=</span> eaton_perimeter.to_crs(lulc.rio.crs)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>lulc_clip <span class="op">=</span> (lulc.rio.clip_box(<span class="op">*</span>eaton_match.total_bounds)</span>
+<div id="cell-25" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>eaton_match <span class="op">=</span> eaton_perimeter.to_crs(lulc.rio.crs) <span class="co"># Match CRS's</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>lulc_clip <span class="op">=</span> (lulc.rio.clip_box(<span class="op">*</span>eaton_match.total_bounds) <span class="co"># Clip land use raster to Eaton fire perimeter</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                 .rio.clip(eaton_match.geometry)</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                 )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <p>Let’s take a look at what we have.</p>
-<div id="9584dd74" class="cell" data-execution_count="11">
+<div id="cell-27" class="cell" data-execution_count="16">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>lulc_clip.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-12-output-1.png" width="588" height="464" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Right now, the data is mapped with the respective land use codes, not their actual meanings. We will have to alter the data to reflect the land use categories.</p>
-<div id="50b866d2" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>present <span class="op">=</span> labels[labels[<span class="st">'code'</span>].isin(np.unique(lulc_clip)) <span class="op">&amp;</span> (labels[<span class="st">'code'</span>] <span class="op">!=</span> <span class="dv">0</span>)]</span>
+<p>The raster is successfully clipped to the Eaton fire perimeter, but the data is displaying as values 0-11 instead of their respective land use categories. Now let’s match the integer values to their land use.</p>
+</section>
+<section id="visualize-land-uses-within-eaton-fire-perimeter" class="level3">
+<h3 class="anchored" data-anchor-id="visualize-land-uses-within-eaton-fire-perimeter">Visualize land uses within Eaton fire perimeter</h3>
+<div id="cell-30" class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>present <span class="op">=</span> labels[labels[<span class="st">'code'</span>].isin(np.unique(lulc_clip)) <span class="op">&amp;</span> (labels[<span class="st">'code'</span>] <span class="op">!=</span> <span class="dv">0</span>)] <span class="co"># Create vector of all codes present within the Eaton perimeter that aren't 0</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>legend_entries <span class="op">=</span> []</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> color, name <span class="kw">in</span> <span class="bu">zip</span>(present[<span class="st">'color'</span>], present[<span class="st">'class_label'</span>]):</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> color, name <span class="kw">in</span> <span class="bu">zip</span>(present[<span class="st">'color'</span>], present[<span class="st">'class_label'</span>]): <span class="co"># For loop to create a legend that assigns each color to its respective land use</span></span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    legend_entries.append(mpatches.Patch(color<span class="op">=</span>color, label<span class="op">=</span>name))</span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>)) <span class="co"># Plot </span></span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>lulc_clip.plot(ax<span class="op">=</span>ax,</span>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>               levels<span class="op">=</span><span class="bu">list</span>(labels[<span class="st">'code'</span>]) <span class="op">+</span> [<span class="dv">12</span>],</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>               colors<span class="op">=</span><span class="bu">list</span>(labels[<span class="st">'color'</span>]),</span>
@@ -454,36 +521,78 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Land cover within the Eaton Fire perimeter (2023)'</span>)</span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">'off'</span>)</span>
 <span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-13-output-1.png" width="751" height="409" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
+<section id="calculate-proportion-of-each-land-use-within-eaton-fire-perimter" class="level3">
+<h3 class="anchored" data-anchor-id="calculate-proportion-of-each-land-use-within-eaton-fire-perimter">Calculate proportion of each land use within Eaton fire perimter</h3>
+<div id="cell-32" class="cell" data-execution_count="64">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>pix_counts <span class="op">=</span> pd.DataFrame({<span class="st">'code'</span>:np.unique(lulc_clip, return_counts<span class="op">=</span><span class="va">True</span>)[<span class="dv">0</span>], <span class="co"># Create df of pixel counts for each land use code within Eaton Perimeter</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="st">'pixels'</span>:np.unique(lulc_clip, return_counts<span class="op">=</span><span class="va">True</span>)[<span class="dv">1</span>]})</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>classes <span class="op">=</span> pd.merge(pix_counts.iloc[<span class="dv">1</span>:], labels[[<span class="st">'code'</span>,<span class="st">'class_label'</span>]], how <span class="op">=</span> <span class="st">'left'</span>) <span class="co"># Add land use labels by merging label df with pix_counts, excluding code 0 </span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>classes[<span class="st">'percentage'</span>] <span class="op">=</span> classes[<span class="st">'pixels'</span>]<span class="op">/</span>classes[<span class="st">'pixels'</span>].<span class="bu">sum</span>() <span class="co"># Create new column with percentage of each land use type within perimeter</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>plt.barh(</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>classes[classes[<span class="st">'percentage'</span>] <span class="op">&gt;</span> <span class="fl">0.01</span>].sort_values(by <span class="op">=</span> <span class="st">'percentage'</span>, ascending <span class="op">=</span> <span class="va">True</span>)[<span class="st">'class_label'</span>], <span class="co"># Filtering by which classes have more than 1% of cover, then sorting, then indexing</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>classes[classes[<span class="st">'percentage'</span>] <span class="op">&gt;</span> <span class="fl">0.01</span>].sort_values(by <span class="op">=</span> <span class="st">'percentage'</span>, ascending <span class="op">=</span> <span class="va">True</span>)[<span class="st">'percentage'</span>],</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>color <span class="op">=</span> <span class="st">'green'</span>,</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>plt.xticks([<span class="fl">.10</span>,<span class="fl">.20</span>,<span class="fl">.30</span>,<span class="fl">.40</span>,<span class="fl">.50</span>], [<span class="st">'10'</span>,<span class="st">'20'</span>,<span class="st">'30'</span>,<span class="st">'40'</span>,<span class="st">'50'</span>])</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Land cover percentages within Eaton Fire perimeter </span><span class="ch">\n</span><span class="st"> (Based on 2023 Data)'</span>)</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Percentage of Eaton Fire area'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="64">
+<pre><code>Text(0.5, 0, 'Percentage of Eaton Fire area')</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-14-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>For a fire this size, it’s devastating that nearly a quarter of the area was built environment. These proportions demonstrate just how much of the fuel for this fire were homes, businesses, and other human made structures. However, the land use data comes from 2023 and the fire took place in 2023, so the actual land use may have differed. Prior to the fire, and one of the major reasons it was as destructive as it was, there was an 8 month drought that could have changed the landscape greatly. Also, between 2023-2025 there may have been even more buildings built which would raise the proportion of land use affected. In order to know what actually burned, and not just what was there in 2023, more recent data would be needed. With remotely sensed data an NDVI could be calculated before and after, to see which areas actually burned and which didn’t.</p>
+</section>
+</section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>C. Galaz García, EDS 220 - Working with Environmental Datasets, Course Notes. 2024. [Online]. Available: https://meds-eds-220.github.io/MEDS-eds-220-course/book/preface.html</p>
-<p>Los Angeles County. (2025). Palisades and Eaton dissolved fire perimeters (2025). Arcgis.Com.[Dataset] https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about. [Accessed: Nov 20, 2026]</p>
-<p>Microsoft planetary computer. (2024). Microsoft.Com.[Dataset] https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2. [Accessed: Nov 20, 2026]</p>
-<p>Impact Observatory, Microsoft, and Esri, “10m Annual Land Use Land Cover (9-class) V2,” Microsoft Planetary Computer. 2023. Available: https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02. [Accessed: Nov.&nbsp;21, 2026]</p>
-<p>U.S. Census Bureau, “TIGER/Line Shapefiles: States (2016).” U.S. Census Bureau, 2016. Available: https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html. [Accessed: Oct.&nbsp;21, 2026]</p>
+<p>[1] Cal Fire, “Top 20 Deadliest California Wildfires” (PDF). October 9, 2025. https://34c031f8-c9fd-4018-8c5a-4159cdff6b0d-cdn-endpoint.azureedge.net/-/media/calfire-website/our-impact/fire-statistics/top-20-deadliest-ca-wildfires.pdf?rev=0d4612ff0cb447fb827fa0ac6c309d3d&amp;hash=34718653A215C315C5E3CB5BB6A4E550</p>
+<p>[2] Cal Fire, “Top 20 Most Destructive California Wildfires” (PDF). October 9, 2025. https://34c031f8-c9fd-4018-8c5a-4159cdff6b0d-cdn-endpoint.azureedge.net/-/media/calfire-website/our-impact/fire-statistics/top-20-destructive-ca-wildfires.pdf?rev=737a1073f76947b4a3bfb960b19f44c7&amp;hash=7CA02D30D9BF46A32D5D98BD108BA26A</p>
+<p>[3] Neuman, S. (2025, January 8). What are the Santa Ana winds, and how are they impacting the la wildfires?. NPR. https://www.npr.org/2025/01/08/nx-s1-5252535/palisades-fire-california-los-angeles-santa-ana-winds</p>
+<p>[4] Impact Observatory, Microsoft, and Esri, “10m Annual Land Use Land Cover (9-class) V2,” Microsoft Planetary Computer. 2023. Available: https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02. [Accessed: Nov.&nbsp;21, 2026]</p>
+<p>[5] Los Angeles County. (2025). Palisades and Eaton dissolved fire perimeters (2025). Arcgis.Com.[Dataset] https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about. [Accessed: Nov 20, 2026]</p>
+<p>[6] U.S. Census Bureau, “TIGER/Line Shapefiles: States (2016).” U.S. Census Bureau, 2016. Available: https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html. [Accessed: Oct.&nbsp;21, 2026]</p>
+<p>[7] Microsoft planetary computer. (2024). Microsoft.Com.[Dataset] https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2. [Accessed: Nov 20, 2026]</p>
+<p>[8] C. Galaz García, EDS 220 - Working with Environmental Datasets, Course Notes. 2024. [Online]. Available: https://meds-eds-220.github.io/MEDS-eds-220-course/book/preface.html</p>
 
 
+</section>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{sloan2026,
   author = {Sloan, Jacob},
   title = {Visualizing the 2025 {Palisades} and {Eaton} Fires},
-  date = {2026-11-29},
+  date = {2026-12-10},
   url = {sacobjloan.github.io},
   langid = {en}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-sloan2026" class="csl-entry quarto-appendix-citeas" role="listitem">
 Sloan, Jacob. 2026. <span>“Visualizing the 2025 Palisades and Eaton
-Fires.”</span> November 29. <a href="https://sacobjloan.github.io">sacobjloan.github.io</a>.
+Fires.”</span> December 10. <a href="https://sacobjloan.github.io">sacobjloan.github.io</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
