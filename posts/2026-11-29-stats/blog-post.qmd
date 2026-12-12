@@ -1,0 +1,272 @@
+---
+title: 'Slopes and Outplantings on Santa Rosa Island'
+description: 'The slopes of Santa Rosa island can vary greatly in microclimates, which makes restoration workers struggle to choose plant species that thrive in both conditions.'
+author:
+    - name: Jacob Sloan
+      url: sacobjloan.github.io
+      affiliation: MEDS @ UCSB
+      affiliation-url: ucsb-meds.github.io/
+date: 11-29-2026
+categories: [QUarto, R, MEDS]
+citation:
+    url: sacobjloan.github.io
+image: cloudforest.jpeg
+draft: false
+---
+```{r setup, include=FALSE} 
+knitr::opts_chunk$set(warning = FALSE, message = FALSE, error = FALSE) 
+```
+
+[Beautiful Santa Rosa Island](https://www.nps.gov/places/000/santa-rosa-island-wima.htm "Santa Rosa Island seen from the above")
+
+# Question: Do restoration plantings differ in survivorship on the North and South Slopes of Santa Rosa Island based on species?
+
+# Background 
+
+Santa Rosa Island has historically been home to large oak forests that collected moisture from the dense fog that seasonally covers the island. Decades of military, ranching and hunting activity has shrunk the range of these cloud forests to a small portion of what it was once. Restoration efforts have sought to reestablish this novel ecosystem in more parts of the island, but these efforts come have seen a variety of roadblocks. One such roadblock is the harsh setting of the unvegetated southern slopes of the island. Restoration practitioners have positted that some species thrive on these slopes more than others, but there has not been any formal study of this phenomenon until now. Using survivorship data of year old plantings, we will analyze how survivorship on slopes differs based on species.
+
+# Load in the libraries and data
+
+```{r , message = FALSE, warning = FALSE}
+library(tidyverse)
+library(openxlsx2)
+library(here)
+library(gt)
+```
+
+```{r}
+Area15 <- read_xlsx(here('data','sri.xlsx'),sheet = 'Area 15')
+
+Area17 <- read_xlsx(here('data','sri.xlsx'),sheet = 'Area 17')
+
+AreaG7 <- read_xlsx(here('data','sri.xlsx'),sheet = 'Grove 7')
+
+Area19 <- read_xlsx(here('data','sri.xlsx'),sheet = 'Area 19')
+```
+
+## Clean the data
+
+```{r}
+# Only want data from survey ~1 year after planting
+clean15 <- Area15[12:20,]
+colnames(clean15) <- clean15[1,]
+clean15 <- clean15[-1,-5]
+clean15 <- clean15[,4:(length(clean15) -5)]
+clean15 <- pivot_longer(clean15, cols = 2:length(clean15), names_to = 'species',values_to = 'quantity')
+clean15$Areas <- ifelse(grepl('s',fixed = TRUE, clean15$Areas), 'survey','planted')
+clean15$quantity <- as.numeric(clean15$quantity)
+clean15 <- drop_na(clean15)
+
+clean17 <- Area17[29:39,]
+colnames(clean17) <- clean17[1,]
+clean17 <- clean17[-1,-5]
+clean17 <- clean17[,4:(length(clean17) -6)]
+clean17 <- pivot_longer(clean17, cols = 2:length(clean17), names_to = 'species',values_to = 'quantity')
+clean17$Areas <- ifelse(grepl('s',fixed = TRUE, clean17$Areas), 'survey','planted')
+clean17$quantity <- as.numeric(clean17$quantity)
+clean17 <- drop_na(clean17)
+
+clean19 <- Area19[22:32,]
+colnames(clean19) <- clean19[1,]
+clean19 <- clean19[-1,-c(6:7)]
+clean19 <- clean19[,5:(length(clean19) -1)]
+clean19 <- pivot_longer(clean19, cols = 2:length(clean19), names_to = 'species',values_to = 'quantity')
+clean19$Areas <- ifelse(grepl('s',fixed = TRUE, clean19$Areas), 'survey','planted')
+clean19$quantity <- as.numeric(clean19$quantity)
+clean19 <- drop_na(clean19)
+
+cleanG7 <- AreaG7[1:12,]
+cleanG7 <- cleanG7[,-c(4:5)]
+cleanG7 <- cleanG7[,3:(length(cleanG7))]
+cleanG7 <- pivot_longer(cleanG7, cols = 2:length(cleanG7), names_to = 'species',values_to = 'quantity')
+cleanG7$Areas <- ifelse(grepl('s',fixed = TRUE, cleanG7$Areas), 'survey','planted')
+cleanG7$quantity <- as.numeric(cleanG7$quantity)
+cleanG7 <- drop_na(cleanG7)
+
+north <- rbind(clean15, clean17)
+north$slope <- 'north'
+south<- rbind(clean19, cleanG7)
+south$slope <- 'south'
+
+analysis <- rbind(south,north)
+analysis$species <- ifelse(analysis$species == 'GRST','GRXX',analysis$species)
+
+analysis <- analysis |> 
+    summarise(sum = sum(quantity), .by = c(Areas,slope,species)) |> 
+    filter(! species %in% c('CODI','CEME')) # CODI and CEME only occur on one slope, so exclude from analysis
+
+survivornorth <- data.frame('species' = unique(analysis$species), # Create data frame to store survivorship data
+    'slope' = 'north','propsurv'= NA)
+
+for (x in 1:nrow(survivornorth)) {
+    survivornorth$propsurv[x] <- as.numeric(filter(analysis, species == survivornorth$species[x] & slope == 'north' & Areas == 'survey')['sum'] / 
+    filter(analysis, species == survivornorth$species[x] & slope == 'north' & Areas == 'planted')['sum'])
+}
+
+survivorsouth <- data.frame('species' = unique(analysis$species), # Create data frame to store survivorship data for south slope
+    'slope' = 'south','propsurv'= NA)
+
+for (x in 1:nrow(survivorsouth)) {
+    survivorsouth$propsurv[x] <- as.numeric(filter(analysis, species == survivorsouth$species[x] & slope == 'south' & Areas == 'survey')['sum'] / 
+    filter(analysis, species == survivorsouth$species[x] & slope == 'south' & Areas == 'planted')['sum'])
+}
+
+survivorprops <- rbind(survivorsouth, survivornorth)
+survivorprops$propsurv <- round(survivorprops$propsurv, 2)
+survivorprops |> 
+    gt() |> 
+    cols_label(species = 'Species',slope = 'Slope',propsurv = 'Proportion survived after ~1 year')
+```
+
+The data is mostly clean, but there's an issue. DIPA, QUTO, and ARCO recorded a proportion survived > 1, which is impossible. When looking at the data a little closer, the amount surveyed was 1 or 2 counts higher than the amount planted, which likely is the result of a counting error when conducting the survivorship survey. For the sake of this analysis, we'll change those values to 1 and say that there was 100% survival of those 3 species.
+
+```{r}
+survivorprops$propsurv <- ifelse(survivorprops$propsurv >1, 1, survivorprops$propsurv)
+```
+
+Now we can subtract the proportion survived on the north slope from that of the south slope to get a difference in survival rate by slope per species. But before we do that, we need to filter out one more species. The data for QUPA is somewhat meaningless, because counts include acorns that were sown in the restoration plots AND plants that were planted in the restoration plots. Because of this, we will exclude it from our analysis.
+
+```{r}
+survivordifference <- data.frame('species' = survivornorth$species, 'north_south' = survivornorth$propsurv - survivorsouth$propsurv)
+
+survivordifference <- survivordifference |> 
+    filter(species != 'QUPA') |> # Filtering out QUPA
+    arrange(desc(north_south))
+
+survivordifference |> 
+    gt() |> 
+    cols_label(species = 'Species',north_south = 'Difference between north and south slope')
+```
+
+Next, we will need a table with a binary value for alive or dead to create a scatterplot and perform our analysis
+
+```{r}
+# First, create a table of binary responses (survived or died) for every plant
+aliveordead <- pivot_wider(analysis, names_from = Areas, values_from = sum) 
+aliveordead$survey <- ifelse(aliveordead$survey > aliveordead$planted, aliveordead$planted,aliveordead$survey)
+
+aliveordead <- aliveordead |> 
+    mutate(dead = planted - survey)
+
+
+alive <- aliveordead[rep(row.names(aliveordead), times = aliveordead$survey),] |> 
+    mutate(alive = 1)
+dead <- aliveordead[rep(row.names(aliveordead), times = aliveordead$dead),] |> 
+    mutate(alive = 0)
+
+binary <- rbind(alive,dead)
+```
+
+The data is looking good, now we can create some visualizations. 
+
+## Data Visualization
+
+First, let's take a look at the survivorship difference as a bar chart.
+
+```{r}
+survivordifference |> 
+    ggplot(aes(x = reorder(species, -north_south), y = north_south)) +
+    geom_bar(stat = 'identity', fill = ifelse(survivordifference$north_south > 0 , 'forestgreen','maroon')) +
+    labs(title = 'Survivorship difference between north and south slope', x = 'Species', y = 'Difference between north and south slope')
+```
+
+Now let's create a scatter plot of out binary data.
+
+```{r}
+binary |> 
+    ggplot(aes(x = species, y = alive)) +
+    geom_point(position = position_jitter(height = 0.1)) +
+    geom_point(data = survivorprops, aes(x = species, y = propsurv, color = slope, size = 3))
+```
+
+Before we can input our model into R, we should first reflect on what variables could affect our data and create a DAG to carefully choose which variabels to include and which to not.
+
+```{mermaid}
+flowchart LR
+
+A[Species] --> B[Drought Tolerance] --> C[Enough Water] --> D[Survival]
+E[Slope] --> F[Microclimate] --> C[Enough Water]
+
+```
+
+For our model we are only thinking about plants survival relative to water needs being met. Not all species require the same amount of water, and how much water is available to a plant is largely dependent on which direction the slope they inhabit faces. For this reason, slope is a confounder of plant survival. Our two predictors for plant survival will be plant species and slope aspect.
+
+### Our Hypothesis
+
+Our null hypothesis is that there is no variability in how different species survive across the two slopes (each species survives the same on each slope).
+
+Our alternative hypothesis is that one or more species varies in survival between the two slopes.
+
+The p-value of interest will come from our ANOVA, specifically the species:slope variable. Our threshold for significance will be 0.05
+
+# Statistical Analysis
+
+Before performing the statistical analysis, we need to exclude a couple species that have 100% survivorship and also QUPA, due to the acorn planting mix up.
+
+```{r}
+statsready <- binary |>
+    filter(!species %in% c('ARCO','DIPA','QUTO','QUPA')) 
+```
+
+```{r}
+glm <- glm(alive ~ species * slope, data = statsready, family = binomial(link = 'logit'))
+summary(glm)
+anova(glm, test = 'Chisq')
+```
+
+Based off our model, we fail to reject the null hypothesis that there is variation between species survival across the two slopes (p value of 0.097). We do see that there is a signficiant difference in survival across species, with a species p value of 2e-16. Now we chart predicted survival rates with a 95% confidence interval to further understand our data.
+
+```{r}
+confint <- data.frame(confint(glm))
+confint <- rownames_to_column(confint, 'species')
+
+
+coeffs <- data.frame(coef(glm))
+coeffs <- rownames_to_column(coeffs, 'species')
+
+
+predict <- merge(confint,coeffs, by = 'species') |> 
+    mutate(prob = NA, high = NA, low = NA)
+
+# Create function to convert logit to probability
+prob <- function(logit) {
+    odds <- exp(logit)
+    prob <- odds / (1 + odds)
+    return(prob)
+}
+
+predict$slope <- ifelse(grepl('south',predict$species,TRUE, fixed = TRUE), 'south','north')
+
+predict$prob <- ifelse(
+    grepl('south',predict$species,ignore.case = TRUE, fixed = TRUE),
+    prob(predict$coef.glm.[1] + predict$coef.glm.[2] + predict$coef.glm.),
+    prob(predict$coef.glm.[1] + predict$coef.glm.)
+    )
+
+predict$low <- ifelse(
+    grepl('south',predict$species,ignore.case = TRUE, fixed = TRUE),
+    prob(predict$X2.5..[1] + predict$X2.5..[2] + predict$X2.5..),
+    prob(predict$X2.5..[1] + predict$X2.5..)
+    )
+
+predict$high <- ifelse(
+    grepl('south',predict$species,ignore.case = TRUE, fixed = TRUE),
+    prob(predict$X97.5..[1] + predict$X97.5..[2] + predict$X97.5..),
+    prob(predict$X97.5..[1] + predict$X97.5..)
+    )
+
+whiskerplot <- predict[-c(1,2),]
+whiskerplot$species <- str_sub(whiskerplot$species, 8,11)
+```
+
+The setup has been done, now we can graph it
+
+```{r}
+whiskerplot |> 
+    ggplot(aes(x = slope, y = prob)) +
+    geom_point() +
+    geom_errorbar(data = whiskerplot, aes(ymin = low, ymax = high)) +
+    facet_wrap(vars(species))
+```
+
+Looking at the graph, there is a ton of variability in survivorship of all plant species on the south slope and not so much on the north. When it comes to surviving, all of these species struggle somewhat equally. Next steps would include trialing more species, adding additional parameters like site soil moisture or shade availability, and adding more data since this data set was relatively small.
