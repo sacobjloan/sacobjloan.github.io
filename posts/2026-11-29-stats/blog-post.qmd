@@ -122,6 +122,9 @@ The data is mostly clean, but there's an issue. DIPA, QUTO, and ARCO recorded a 
 
 ```{r}
 survivorprops$propsurv <- ifelse(survivorprops$propsurv >1, 1, survivorprops$propsurv)
+survivorsouth$propsurv <- ifelse(survivorsouth$propsurv >1, 1, survivorsouth$propsurv)
+survivornorth$propsurv <- ifelse(survivornorth$propsurv >1, 1, survivornorth$propsurv)
+
 ```
 
 Now we can subtract the proportion survived on the north slope from that of the south slope to get a difference in survival rate by slope per species. But before we do that, we need to filter out one more species. The data for QUPA is somewhat meaningless, because counts include acorns that were sown in the restoration plots AND plants that were planted in the restoration plots. Because of this, we will exclude it from our analysis.
